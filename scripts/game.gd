@@ -89,11 +89,6 @@ var global_overdrive_timer := 0.0
 var status_message := "Собери отряд, размести бойцов на площадках и начни волну."
 var last_pointer := Vector2.ZERO
 
-var music_player: AudioStreamPlayer
-var sfx_player: AudioStreamPlayer
-var sfx_streams: Dictionary = {}
-var music_streams: Array[AudioStreamOggVorbis] = []
-
 var cash_label: Label
 var base_label: Label
 var wave_label: Label
@@ -126,47 +121,7 @@ func _ready() -> void:
 	_apply_difficulty(1, false)
 	_update_all_ui()
 	_set_status(status_message)
-	_set_music_for_map()
 	queue_redraw()
-
-
-func _load_resources() -> void:
-	for unit in UNIT_DATA:
-		unit_textures.append(load(str(unit["sprite"])) as Texture2D)
-	for key in ENEMY_SPRITES.keys():
-		enemy_textures[key] = load(str(ENEMY_SPRITES[key])) as Texture2D
-	music_player = AudioStreamPlayer.new()
-	music_player.volume_db = -17.0
-	add_child(music_player)
-	sfx_player = AudioStreamPlayer.new()
-	sfx_player.volume_db = -9.0
-	add_child(sfx_player)
-	for key in ["ui_click", "unit_upgrade", "enemy_spawn", "enemy_stun", "boss_entrance", "credit_pickup", "wave_clear", "base_alert"]:
-		sfx_streams[key] = load("res://assets/audio/%s.ogg" % key)
-
-
-func _set_music_for_map() -> void:
-	if not is_instance_valid(music_player):
-		return
-	var tracks := [
-		"res://assets/audio/city_synthwave.ogg",
-		"res://assets/audio/desert_pulse.ogg",
-		"res://assets/audio/orbital_ambient.ogg"
-	]
-	var stream := load(tracks[map_index]) as AudioStreamOggVorbis
-	if stream != null:
-		stream.loop = true
-		music_player.stream = stream
-		music_player.play()
-
-
-func _play_sfx(key: String) -> void:
-	if not is_instance_valid(sfx_player):
-		return
-	var stream = sfx_streams.get(key)
-	if stream != null:
-		sfx_player.stream = stream
-		sfx_player.play()
 
 
 func _process(delta: float) -> void:
@@ -556,12 +511,7 @@ func _make_button(text_value: String, minimum_size: Vector2, fill: Color) -> But
 	button.add_theme_stylebox_override("pressed", pressed)
 	button.add_theme_stylebox_override("disabled", disabled)
 	button.add_theme_stylebox_override("focus", hover)
-	button.pressed.connect(_on_generic_button_click)
 	return button
-
-
-func _on_generic_button_click() -> void:
-	_play_sfx("ui_click")
 
 
 func _on_map_pressed(index: int) -> void:
@@ -821,7 +771,6 @@ func _spawn_boss() -> void:
 	var hp := 1900.0*_wave_health_multiplier()*(1.0+float(wave_number/5)*0.38)
 	enemies.append({"id":next_enemy_id,"kind":"boss","pos":path_points[0],"segment":0,"progress":0.0,"hp":hp,"max_hp":hp,"speed":38.0+float(wave_number)*0.9,"reward":240+wave_number*16,"slow_timer":0.0,"slow_factor":1.0,"stun_timer":0.0})
 	next_enemy_id += 1
-	_play_sfx("boss_entrance")
 	_set_status("БОСС НА ЛИНИИ! Переключи сильных бойцов на самую опасную цель.")
 
 
@@ -995,7 +944,6 @@ func _damage_enemy(index: int, amount: float, slow: float, stun: float) -> void:
 		if selected_enemy_id == int(enemy["id"]):
 			selected_enemy_id = -1
 		enemies.remove_at(index)
-		_play_sfx("credit_pickup")
 	else:
 		enemies[index] = enemy
 
@@ -1044,7 +992,6 @@ func _finish_wave() -> void:
 		wave_button.text = "СЛЕДУЮЩАЯ ВОЛНА"
 		var extra := " · БЕЗ ПОТЕРЬ +%d" % perfect_bonus if perfect_bonus > 0 else ""
 		_set_status("Волна %d отбита! Бонус: %d%s." % [wave_number,bonus,extra])
-	_play_sfx("wave_clear")
 
 
 func _on_upgrade_pressed() -> void:
@@ -1064,7 +1011,6 @@ func _on_upgrade_pressed() -> void:
 	tower["level"] = level+1
 	tower["invested"] = int(tower["invested"])+cost
 	towers[selected_tower_index] = tower
-	_play_sfx("unit_upgrade")
 	_set_status("%s улучшен до уровня %d." % [unit["name"],level+1])
 	_update_all_ui()
 	queue_redraw()
@@ -1108,7 +1054,6 @@ func _on_ability_pressed() -> void:
 			_set_status("ДРОН-ИНЖЕНЕР: перегрузка! Все бойцы атакуют быстрее 8 секунд.")
 	tower["ability_cd"] = 22.0
 	towers[selected_tower_index] = tower
-	_play_sfx("enemy_stun")
 	_update_all_ui()
 	queue_redraw()
 
