@@ -1102,7 +1102,7 @@ func _draw_enemy(enemy: Dictionary) -> void:
 		draw_string(ThemeDB.fallback_font, p + Vector2(-18, -119), "BOSS", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1.0, 0.82, 0.86))
 
 
-func _draw_ellipse(center: Vector2, radii: Vector2, fill: Color) -> void:
+func draw_ellipse(center: Vector2, radii: Vector2, fill: Color) -> void:
 	var points := PackedVector2Array()
 	for i in range(20):
 		var angle := TAU * float(i) / 20.0
