@@ -39,6 +39,11 @@ jobs:
         run: |
           godot --headless --editor --path . --quit
 
+      - name: Smoke test main scene
+        shell: bash
+        run: |
+          godot --headless --path . --quit-after 3
+
       - name: Export debug APK
         shell: bash
         run: |

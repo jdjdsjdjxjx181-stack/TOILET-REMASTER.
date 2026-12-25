@@ -1074,30 +1074,30 @@ func _draw_enemy(enemy: Dictionary) -> void:
 	var kind := str(enemy["kind"])
 	var bob := sin(animation_time * (4.8 if kind != "boss" else 2.5) + float(enemy["id"])) * 2.0
 	var tint := Color(1.0, 1.0, 1.0)
-	var scale := 1.0
+	var enemy_scale := 1.0
 	match kind:
 		"fast":
 			tint = Color(0.78, 1.0, 0.77)
-			scale = 0.76
+			enemy_scale = 0.76
 		"armored":
 			tint = Color(0.70, 0.79, 0.94)
-			scale = 1.12
+			enemy_scale = 1.12
 		"boss":
 			tint = Color(1.0, 0.69, 0.77)
-			scale = 1.65
-	draw_ellipse(p + Vector2(0, 4), Vector2(25, 7) * scale, Color(0.02, 0.02, 0.04, 0.50))
+			enemy_scale = 1.65
+	draw_ellipse(p + Vector2(0, 4), Vector2(25, 7) * enemy_scale, Color(0.02, 0.02, 0.04, 0.50))
 	if int(enemy["id"]) == selected_enemy_id:
-		draw_arc(p, 43.0 * scale, 0.0, TAU, 36, Color(1.0, 0.34, 0.54, 0.95), 2.5)
+		draw_arc(p, 43.0 * enemy_scale, 0.0, TAU, 36, Color(1.0, 0.34, 0.54, 0.95), 2.5)
 	if toilet_texture != null:
-		var sprite_size := Vector2(66.0, 94.0) * scale
+		var sprite_size := Vector2(66.0, 94.0) * enemy_scale
 		draw_texture_rect(toilet_texture, Rect2(p + Vector2(-sprite_size.x * 0.5, -sprite_size.y + bob), sprite_size), false, tint)
 	else:
-		draw_circle(p + Vector2(0, -40), 22.0 * scale, Color(0.94, 0.95, 1.0))
-	var bar_w := 48.0 * scale
+		draw_circle(p + Vector2(0, -40), 22.0 * enemy_scale, Color(0.94, 0.95, 1.0))
+	var bar_w := 48.0 * enemy_scale
 	var ratio := clampf(float(enemy["hp"]) / maxf(float(enemy["max_hp"]), 1.0), 0.0, 1.0)
-	draw_rect(Rect2(p + Vector2(-bar_w * 0.5, -105.0 * scale + bob), Vector2(bar_w, 6)), Color(0.07, 0.07, 0.12))
-	draw_rect(Rect2(p + Vector2(-bar_w * 0.5, -105.0 * scale + bob), Vector2(bar_w * ratio, 6)), Color(0.26, 0.93, 0.65))
-	draw_rect(Rect2(p + Vector2(-bar_w * 0.5, -105.0 * scale + bob), Vector2(bar_w, 6)), Color(0.80, 0.88, 0.98, 0.70), false, 1.0)
+	draw_rect(Rect2(p + Vector2(-bar_w * 0.5, -105.0 * enemy_scale + bob), Vector2(bar_w, 6)), Color(0.07, 0.07, 0.12))
+	draw_rect(Rect2(p + Vector2(-bar_w * 0.5, -105.0 * enemy_scale + bob), Vector2(bar_w * ratio, 6)), Color(0.26, 0.93, 0.65))
+	draw_rect(Rect2(p + Vector2(-bar_w * 0.5, -105.0 * enemy_scale + bob), Vector2(bar_w, 6)), Color(0.80, 0.88, 0.98, 0.70), false, 1.0)
 	if kind == "boss":
 		draw_string(ThemeDB.fallback_font, p + Vector2(-18, -119), "BOSS", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1.0, 0.82, 0.86))
 
