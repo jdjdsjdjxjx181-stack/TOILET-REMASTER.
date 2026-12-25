@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250" viewBox="0 0 200 250">
+<defs>
+ <linearGradient id="armor" x2="0.8" y2="1"><stop stop-color="#455979"/><stop offset=".38" stop-color="#192b4d"/><stop offset="1" stop-color="#070f25"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#f0f7ff"/><stop offset=".5" stop-color="#9eb2cc"/><stop offset="1" stop-color="#526a88"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#a8f7ff"/><stop offset=".35" stop-color="#14caff"/><stop offset="1" stop-color="#0754a7"/></radialGradient>
+ <linearGradient id="shield" x2="1" y2="1"><stop stop-color="#111e3b"/><stop offset=".6" stop-color="#25466e"/><stop offset="1" stop-color="#07142d"/></linearGradient>
+</defs>
+<!-- energy shield -->
+<path d="M118 36 Q188 30 190 117 Q188 193 124 220 L102 199 L111 59Z" fill="url(#shield)" stroke="#071225" stroke-width="8"/>
+<path d="M126 45 Q176 51 178 118 Q177 178 126 207" fill="none" stroke="#07588d" stroke-width="7"/>
+<path d="M130 57 Q165 69 164 116 Q162 159 131 190" fill="none" stroke="#28d5ff" stroke-width="5"/>
+<path d="M125 68 Q153 74 153 115 Q153 150 129 174" fill="none" stroke="#9ff5ff" stroke-width="2.5"/>
+<path d="M144 40 L150 29 L155 43 L168 47 L158 56 L159 70 L147 62 L135 70 L137 55 L126 47Z" fill="#26bfff" opacity=".8"/>
+<!-- legs and boots -->
+<path d="M59 166 L91 168 L89 213 L81 231 L51 231 L43 219Z" fill="url(#armor)" stroke="#060d20" stroke-width="5"/>
+<path d="M100 166 L131 162 L140 209 L151 225 L143 237 L107 232 L98 217Z" fill="url(#armor)" stroke="#060d20" stroke-width="5"/>
+<path d="M48 218 L83 218 L89 239 L84 246 L35 246 L29 238Z" fill="#080f21" stroke="#263b5d" stroke-width="4"/>
+<path d="M108 219 L143 222 L162 239 L156 247 L106 246 L99 238Z" fill="#080f21" stroke="#263b5d" stroke-width="4"/>
+<path d="M55 178 L80 178 L78 208 L51 208Z" fill="#263c5e"/>
+<path d="M108 176 L130 174 L136 207 L112 210Z" fill="#263c5e"/>
+<path d="M55 225 L72 225 L68 231 L51 231Z M119 225 L137 229 L140 235 L117 232Z" fill="#19c9fa"/>
+<!-- torso -->
+<path d="M58 84 L91 72 L128 86 L145 143 L132 180 L64 181 L46 145Z" fill="url(#armor)" stroke="#060d20" stroke-width="6"/>
+<path d="M65 91 L90 103 L77 134 L57 115Z" fill="#526783" stroke="#09152b" stroke-width="4"/>
+<path d="M126 91 L101 103 L117 134 L140 114Z" fill="#405675" stroke="#09152b" stroke-width="4"/>
+<path d="M91 100 L104 105 L112 174 L98 183 L83 173Z" fill="#0c1933"/>
+<path d="M93 107 L102 111 L104 144 L94 150Z" fill="#f3c94c"/>
+<path d="M94 118 L103 123 L103 132 L95 128Z M96 140 L106 145 L106 154 L97 149Z" fill="#101a30"/>
+<path d="M65 139 L130 139 L135 157 L61 157Z" fill="#192d4a"/>
+<path d="M72 145 L85 145 L85 151 L72 151Z M112 145 L126 145 L126 151 L112 151Z" fill="#21c9fa"/>
+<!-- arms -->
+<path d="M52 93 L31 102 L18 135 L30 154 L49 146 L62 115Z" fill="url(#armor)" stroke="#050d20" stroke-width="5"/>
+<path d="M137 94 L159 101 L174 132 L164 154 L145 147 L130 116Z" fill="url(#armor)" stroke="#050d20" stroke-width="5"/>
+<path d="M20 133 L14 159 L22 174 L40 172 L48 156 L34 145Z" fill="#152744" stroke="#050d20" stroke-width="4"/>
+<path d="M161 134 L181 149 L184 167 L168 178 L152 162Z" fill="#152744" stroke="#050d20" stroke-width="4"/>
+<path d="M19 150 L33 153 L30 166 L18 164Z M166 151 L178 159 L172 171 L160 162Z" fill="#18c6f5"/>
+<!-- shoulder pads -->
+<path d="M48 82 L66 75 L80 91 L69 112 L44 108 L36 94Z" fill="#253b61" stroke="#060d20" stroke-width="5"/>
+<path d="M120 82 L139 79 L156 94 L149 112 L124 113 L111 94Z" fill="#263c61" stroke="#060d20" stroke-width="5"/>
+<path d="M49 89 L63 83 L70 94 L48 99Z M126 92 L141 88 L149 100 L127 102Z" fill="#1bcfff"/>
+<!-- camera head mount -->
+<path d="M83 58 L119 58 L121 83 L84 83Z" fill="#080f23"/>
+<circle cx="101" cy="68" r="13" fill="url(#glow)" stroke="#041226" stroke-width="4"/>
+<!-- CCTV camera head -->
+<path d="M30 22 L51 8 L141 9 L166 23 L157 63 L54 73 L28 56Z" fill="url(#steel)" stroke="#081327" stroke-width="6" stroke-linejoin="round"/>
+<path d="M44 21 L61 14 L138 15 L151 24 L147 33 L40 38Z" fill="#f3f8ff"/>
+<path d="M36 37 L81 34 L89 62 L51 67 L35 54Z" fill="#101c33" stroke="#536984" stroke-width="4"/>
+<path d="M44 41 L75 39 L79 56 L51 60Z" fill="#04101f"/>
+<circle cx="63" cy="50" r="12" fill="#0b5b95"/>
+<circle cx="63" cy="50" r="8" fill="#16caff"/>
+<circle cx="63" cy="50" r="3" fill="#e1ffff"/>
+<path d="M101 39 L143 36 L140 54 L99 59Z" fill="#334963"/>
+<path d="M108 43 L133 41 L131 47 L107 50Z" fill="#0b1528"/>
+<path d="M135 18 L144 19 L150 26 L140 28Z" fill="#23d8ff"/>
+<path d="M38 31 L29 24 L22 30 L31 42Z" fill="#738aa6"/>
+</svg>

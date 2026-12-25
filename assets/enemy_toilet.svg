@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="230" viewBox="0 0 180 230">
+<defs>
+ <linearGradient id="porcelain" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#e4edf7"/><stop offset="1" stop-color="#8396ab"/></linearGradient>
+ <linearGradient id="bowl" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#dce6f0"/><stop offset="1" stop-color="#8294a8"/></linearGradient>
+ <linearGradient id="skin" x2=".4" y2="1"><stop stop-color="#efb17f"/><stop offset=".55" stop-color="#b66d50"/><stop offset="1" stop-color="#754237"/></linearGradient>
+</defs>
+<!-- cistern behind the head -->
+<path d="M112 18 L161 22 L171 34 L168 116 L143 133 L112 119Z" fill="url(#porcelain)" stroke="#788ba2" stroke-width="4" stroke-linejoin="round"/>
+<path d="M117 13 L158 15 L170 24 L111 31Z" fill="#fff" stroke="#9aabbd" stroke-width="3"/>
+<path d="M151 44 L161 46 L160 104 L150 110Z" fill="#bac9d8"/>
+<path d="M165 55 L173 58 L172 81 L164 84Z" fill="#70869d"/>
+<!-- toilet tank lid / hinge -->
+<path d="M43 40 L40 24 L51 17 L123 19 L131 28 L124 45Z" fill="#f4f8fc" stroke="#8397ac" stroke-width="4"/>
+<!-- head and narrow neck emerge from bowl -->
+<path d="M68 104 L110 104 L115 161 L104 180 L72 180 L63 159Z" fill="url(#skin)" stroke="#57352f" stroke-width="4"/>
+<!-- hair -->
+<path d="M48 65 L57 38 L78 25 L112 27 L130 48 L130 78 L120 91 L55 90Z" fill="#171923" stroke="#161923" stroke-width="4"/>
+<path d="M55 55 L70 38 L94 34 L121 44 L127 60 L108 54 L88 59 L72 52 L54 69Z" fill="#25252d"/>
+<!-- face -->
+<path d="M53 62 L67 49 L112 49 L128 66 L125 111 L112 137 L88 148 L64 135 L52 111Z" fill="url(#skin)" stroke="#684338" stroke-width="4"/>
+<path d="M58 70 L78 61 L90 68 L84 78 L60 83Z M97 67 L117 60 L126 74 L103 82Z" fill="#27212a"/>
+<!-- eyes -->
+<path d="M61 79 L83 76 L86 94 L68 97 L58 89Z M97 78 L119 76 L125 88 L115 98 L98 95Z" fill="#fff" stroke="#4a3030" stroke-width="3"/>
+<ellipse cx="74" cy="87" rx="4" ry="7" fill="#1b2633"/>
+<ellipse cx="109" cy="87" rx="4" ry="7" fill="#1b2633"/>
+<circle cx="75" cy="84" r="2" fill="#fff"/>
+<circle cx="110" cy="84" r="2" fill="#fff"/>
+<!-- nose -->
+<path d="M88 89 L83 111 L93 119 L102 112 L96 90Z" fill="#a65e49"/>
+<!-- sinister grin -->
+<path d="M59 112 L73 117 L90 119 L109 114 L124 108 L121 133 L106 146 L80 145 L63 132Z" fill="#241920" stroke="#542f2e" stroke-width="3"/>
+<path d="M68 116 L116 113 L112 128 L75 132Z" fill="#f4e4c9"/>
+<path d="M77 117 L82 117 L83 130 L77 129Z M89 116 L94 116 L94 131 L89 131Z M101 116 L106 115 L105 129 L100 130Z" fill="#96715f"/>
+<path d="M78 137 L104 137 L96 143 L84 142Z" fill="#823f3e"/>
+<!-- open toilet bowl, no limbs -->
+<path d="M40 104 L140 104 L158 119 L152 148 L132 173 L111 186 L65 186 L42 169 L25 140 L23 119Z" fill="url(#bowl)" stroke="#74889e" stroke-width="5" stroke-linejoin="round"/>
+<path d="M25 117 L144 112 L158 125 L152 143 L135 151 L52 151 L31 141Z" fill="#fff" stroke="#aab9c8" stroke-width="4"/>
+<path d="M45 130 L135 129 L126 145 L54 145Z" fill="#a9bacb"/>
+<path d="M53 134 L127 134 L119 141 L61 141Z" fill="#e8f1f8"/>
+<!-- neck rises from inside bowl -->
+<path d="M74 139 L107 139 L110 177 L102 188 L77 188 L69 177Z" fill="url(#skin)" stroke="#714436" stroke-width="3"/>
+<!-- lower porcelain pedestal -->
+<path d="M48 172 L134 172 L129 196 L140 215 L132 224 L49 224 L39 215 L52 195Z" fill="url(#porcelain)" stroke="#75899f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M52 181 L129 181 L124 194 L57 194Z" fill="#f8fbff"/>
+<path d="M46 212 L135 212 L140 222 L39 222Z" fill="#a7b8c9"/>
+<!-- glossy highlights -->
+<path d="M33 123 L44 117 L51 121 L45 134Z M139 119 L150 123 L143 139 L135 140Z" fill="#fff" opacity=".8"/>
+<path d="M56 185 L70 185 L68 191 L54 191Z" fill="#fff"/>
+</svg>

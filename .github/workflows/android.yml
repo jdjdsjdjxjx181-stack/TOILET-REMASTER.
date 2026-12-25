@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   GODOT_VERSION: "4.3"
@@ -46,10 +46,20 @@ jobs:
           godot --headless --path . --verbose --export-debug "Android Debug" build/TOILET-REMASTER-debug.apk
           test -s build/TOILET-REMASTER-debug.apk
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TOILET-REMASTER-debug
+          name: TOILET-REMASTER-Android
           path: build/TOILET-REMASTER-debug.apk
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
+
+      - name: Publish APK release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-build-${{ github.run_number }}
+          name: TOILET REMASTER Android Build ${{ github.run_number }}
+          files: build/TOILET-REMASTER-debug.apk
+          generate_release_notes: false
+          fail_on_unmatched_files: true
