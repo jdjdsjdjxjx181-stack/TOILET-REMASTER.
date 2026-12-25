@@ -286,6 +286,11 @@ func _build_interface() -> void:
 	combo_label = _top_stat_label(92, Color(1.0,0.78,0.42))
 	top_row.add_child(combo_label)
 
+	wave_button = _make_button("НАЧАТЬ ИГРУ", Vector2(164, 40), Color(0.42, 0.19, 0.72))
+	wave_button.add_theme_font_size_override("font_size", 14)
+	wave_button.pressed.connect(_on_wave_pressed)
+	top_row.add_child(wave_button)
+
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_row.add_child(spacer)
@@ -730,7 +735,7 @@ func _reset_match(show_message: bool) -> void:
 	streak_timer = 0.0
 	global_overdrive_timer = 0.0
 	wave_button.disabled = false
-	wave_button.text = "НАЧАТЬ ВОЛНУ"
+	wave_button.text = "НАЧАТЬ ИГРУ"
 	speed_button.text = "×1"
 	pause_button.text = "Ⅱ"
 	for button in map_buttons:
