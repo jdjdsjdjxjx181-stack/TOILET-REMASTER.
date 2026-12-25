@@ -67,8 +67,6 @@ var music_player: AudioStreamPlayer
 var sfx_player: AudioStreamPlayer
 var music_tracks: Array = []
 var boss_music: AudioStreamOggVorbis
-var boss_music_2: AudioStreamOggVorbis
-var boss_music_3: AudioStreamOggVorbis
 var sfx_streams: Dictionary = {}
 var next_enemy_id := 1
 var gold := 620
@@ -168,14 +166,6 @@ func _load_resources() -> void:
 		boss_music = load("res://assets/audio/boss_theme.ogg") as AudioStreamOggVorbis
 		if boss_music != null:
 			boss_music.loop = true
-	if ResourceLoader.exists("res://assets/audio/boss_theme_2.ogg"):
-		boss_music_2 = load("res://assets/audio/boss_theme_2.ogg") as AudioStreamOggVorbis
-		if boss_music_2 != null:
-			boss_music_2.loop = true
-	if ResourceLoader.exists("res://assets/audio/boss_theme_3.ogg"):
-		boss_music_3 = load("res://assets/audio/boss_theme_3.ogg") as AudioStreamOggVorbis
-		if boss_music_3 != null:
-			boss_music_3.loop = true
 	for key in ["ui_click", "unit_upgrade", "enemy_spawn", "enemy_stun", "boss_entrance", "credit_pickup", "wave_clear", "base_alert"]:
 		var path := "res://assets/audio/%s.ogg" % key
 		if ResourceLoader.exists(path):
@@ -187,12 +177,7 @@ func _set_music_for_map(use_boss_theme: bool = false) -> void:
 		return
 	var stream: AudioStreamOggVorbis = null
 	if use_boss_theme:
-		if wave_number >= 15 and boss_music_3 != null:
-			stream = boss_music_3
-		elif wave_number >= 10 and boss_music_2 != null:
-			stream = boss_music_2
-		else:
-			stream = boss_music
+		stream = boss_music
 	else:
 		if map_index < music_tracks.size():
 			stream = music_tracks[map_index]
