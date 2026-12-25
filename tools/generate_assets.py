@@ -176,7 +176,7 @@ def music_track(name, duration, chords, bpm, seed):
         wf.setframerate(SR)
         wf.writeframes((stereo * 32767).astype("<i2").tobytes())
     ogg_path = AUDIO_DIR / (name + ".ogg")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path), "-c:a", "libvorbis", "-b:a", "256k", "-map_metadata", "-1", str(ogg_path)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_path), "-c:a", "libvorbis", "-b:a", "128k", "-map_metadata", "-1", str(ogg_path)], check=True)
     wav_path.unlink()
 
 
@@ -217,12 +217,10 @@ def main():
     make_city()
     make_desert()
     make_orbital()
-    music_track("city_synthwave", 180, [[110,164.81,220],[98,146.83,196],[130.81,164.81,196],[87.31,130.81,174.61]], 96, 1)
-    music_track("desert_pulse", 180, [[92.5,138.59,185],[82.41,123.47,164.81],[110,146.83,185],[98,130.81,164.81]], 104, 2)
-    music_track("orbital_ambient", 180, [[65.41,98,130.81],[73.42,110,146.83],[87.31,130.81,174.61],[69.30,103.83,138.59]], 82, 3)
-    music_track("boss_theme", 180, [[55,82.41,110],[61.74,92.5,123.47],[73.42,110,146.83],[55,82.41,110]], 112, 4)
-    music_track("boss_theme_2", 180, [[65.41,98,130.81],[73.42,110,146.83],[82.41,123.47,164.81],[55,82.41,110]], 124, 5)
-    music_track("boss_theme_3", 180, [[49,73.42,98],[58.27,87.31,116.54],[65.41,98,130.81],[43.65,65.41,87.31]], 136, 6)
+    music_track("city_synthwave", 65, [[110,164.81,220],[98,146.83,196],[130.81,164.81,196],[87.31,130.81,174.61]], 96, 1)
+    music_track("desert_pulse", 65, [[92.5,138.59,185],[82.41,123.47,164.81],[110,146.83,185],[98,130.81,164.81]], 104, 2)
+    music_track("orbital_ambient", 65, [[65.41,98,130.81],[73.42,110,146.83],[87.31,130.81,174.61],[69.30,103.83,138.59]], 82, 3)
+    music_track("boss_theme", 45, [[55,82.41,110],[61.74,92.5,123.47],[73.42,110,146.83],[55,82.41,110]], 112, 4)
     for args in [("ui_click",0.13,"click"),("unit_upgrade",0.7,"upgrade"),("enemy_spawn",0.32,"spawn"),("enemy_stun",0.4,"stun"),("boss_entrance",1.8,"boss"),("credit_pickup",0.42,"coin"),("wave_clear",1.0,"upgrade"),("base_alert",1.1,"boss")]:
         fx(*args)
     files = [p for p in (ROOT / "assets").rglob("*") if p.is_file()]
