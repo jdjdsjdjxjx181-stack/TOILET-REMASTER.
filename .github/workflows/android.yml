@@ -1,0 +1,54 @@
+name: Android Debug APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.3"
+
+jobs:
+  android-debug:
+    name: Export Android APK
+    runs-on: ubuntu-22.04
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare Godot export environment
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.config/godot"
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          if [ -d /root/.config/godot ]; then
+            cp -a /root/.config/godot/. "$HOME/.config/godot/"
+          fi
+          cp -a "/root/.local/share/godot/export_templates/${GODOT_VERSION}.stable" "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          echo 'export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"' >> "$HOME/.config/godot/editor_settings-4.3.tres"
+
+      - name: Import and validate project
+        shell: bash
+        run: |
+          godot --headless --editor --path . --quit
+
+      - name: Export debug APK
+        shell: bash
+        run: |
+          mkdir -p build
+          godot --headless --path . --verbose --export-debug "Android Debug" build/TOILET-REMASTER-debug.apk
+          test -s build/TOILET-REMASTER-debug.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TOILET-REMASTER-debug
+          path: build/TOILET-REMASTER-debug.apk
+          if-no-files-found: error
+          retention-days: 14
