@@ -1,17 +1,16 @@
 # TOILET REMASTER
 
-Original mobile tower-defense game inspired by the squad-placement and wave-defense loop of Roblox tower-defense games.
+Original mobile squad-based tower-defense game for Android, built with Godot 4.3.
 
-## Current gameplay milestone
+## Current milestone
 
-- Android landscape, Godot 4.3, touch placement.
-- Two routes: City and Desert.
-- Four deployable camera units with distinct damage, range, cooldown and support roles.
-- Unit inspection, three upgrade levels, First / Last / Strongest / Weakest targeting, and 70% resale.
-- Ten waves, faster and armored toilets, boss encounters on waves 5 and 10.
-- Difficulty selection, pause, x2 speed, restart, credits and base health.
-- Custom original SVG character art based on the user's supplied references.
+- Four distinct original Roblox-inspired blocky defenders: Resonance Brawler (area damage), Prism Warden (stun), Chrono Sentinel (slow), and Drone Engineer (team support).
+- Redesigned landscape HUD, unit portrait panel, touch-friendly cards, wave progress, boss health and combo feedback.
+- Active skills with individual cooldowns, level upgrades, target priorities and unit synergy.
+- Two routes, three difficulties, ten waves, mixed enemy types and boss encounters on waves 5 and 10.
+- Perfect-wave credit bonuses and kill-streak rewards.
+- Original vector art; characters use broad tower-defense archetypes and do not copy existing Roblox character models.
 
 ## Build
 
-Open the project root in Godot 4.3. Android debug APKs are built by GitHub Actions on pushes to `main`. Each successful main-branch build is uploaded as a workflow artifact and attached to a GitHub Release.
+Godot 4.3. Android debug APKs are built by GitHub Actions on pushes to `main`. CI imports the project, smoke-tests the main scene, exports APK, stores a workflow artifact and publishes a GitHub Release.
