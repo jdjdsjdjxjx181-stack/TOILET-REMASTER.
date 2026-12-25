@@ -39,6 +39,7 @@ var status_label: Label
 var build_button: Button
 var wave_button: Button
 var speed_button: Button
+var reset_button: Button
 
 
 func _ready() -> void:
@@ -95,14 +96,14 @@ func _build_ui() -> void:
 
 	var title := Label.new()
 	title.text = "TOILET REMASTER"
-	title.custom_minimum_size = Vector2(250, 0)
+	title.custom_minimum_size = Vector2(220, 0)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", Color(0.43, 0.88, 1.0))
 	row.add_child(title)
 
 	stats_label = Label.new()
-	stats_label.custom_minimum_size = Vector2(250, 0)
+	stats_label.custom_minimum_size = Vector2(220, 0)
 	stats_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	stats_label.add_theme_font_size_override("font_size", 17)
 	stats_label.add_theme_color_override("font_color", Color(0.91, 0.95, 1.0))
@@ -123,6 +124,10 @@ func _build_ui() -> void:
 	speed_button = _make_button("СКОРОСТЬ ×1", Vector2(145, 52), Color(0.13, 0.32, 0.43))
 	speed_button.pressed.connect(_on_speed_pressed)
 	row.add_child(speed_button)
+
+	reset_button = _make_button("СБРОС", Vector2(110, 52), Color(0.38, 0.22, 0.34))
+	reset_button.pressed.connect(_on_reset_pressed)
+	row.add_child(reset_button)
 
 	var status_panel := PanelContainer.new()
 	status_panel.position = Vector2(20, 632)
@@ -209,6 +214,30 @@ func _on_speed_pressed() -> void:
 	_set_status("Скорость симуляции: ×%d." % int(game_speed))
 
 
+func _on_reset_pressed() -> void:
+	enemies.clear()
+	towers.clear()
+	bullets.clear()
+	gold = STARTING_GOLD
+	lives = STARTING_LIVES
+	next_enemy_id = 1
+	spawn_left = 0
+	spawn_timer = 0.0
+	game_speed = 1.0
+	wave_started = false
+	wave_active = false
+	wave_complete = false
+	build_mode = false
+	game_over = false
+	wave_button.disabled = false
+	wave_button.text = "НАЧАТЬ ВОЛНУ"
+	build_button.text = "ПОСТРОИТЬ · 50"
+	speed_button.text = "СКОРОСТЬ ×1"
+	_set_status("База перезапущена. Построй защиту и начинай заново.")
+	_update_hud()
+	queue_redraw()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not build_mode:
 		return
@@ -231,7 +260,8 @@ func _try_place_tower(point: Vector2) -> void:
 		return
 
 	for tower in towers:
-		if (tower["pos"] as Vector2).distance_to(point) < 76.0:
+		var existing_position: Vector2 = tower["pos"]
+		if existing_position.distance_to(point) < 76.0:
 			_set_status("Башни стоят слишком близко друг к другу.")
 			return
 
@@ -315,25 +345,26 @@ func _update_towers(step: float) -> void:
 		var tower: Dictionary = towers[tower_index]
 		tower["cooldown"] = maxf(0.0, float(tower["cooldown"]) - step)
 
+		var tower_position: Vector2 = tower["pos"]
 		var best_distance := float(tower["range"])
 		var target_id := -1
 		var target_position := Vector2.ZERO
 
 		for enemy in enemies:
 			var enemy_position: Vector2 = enemy["pos"]
-			var distance := (enemy_position - (tower["pos"] as Vector2)).length()
+			var distance := (enemy_position - tower_position).length()
 			if distance < best_distance:
 				best_distance = distance
 				target_id = int(enemy["id"])
 				target_position = enemy_position
 
 		if target_id >= 0:
-			var direction := target_position - (tower["pos"] as Vector2)
+			var direction := target_position - tower_position
 			tower["angle"] = direction.angle()
 
 			if float(tower["cooldown"]) <= 0.0:
 				bullets.append({
-					"pos": (tower["pos"] as Vector2) + direction.normalized() * 18.0,
+					"pos": tower_position + direction.normalized() * 18.0,
 					"target_id": target_id,
 					"speed": 470.0,
 					"damage": float(tower["damage"])
