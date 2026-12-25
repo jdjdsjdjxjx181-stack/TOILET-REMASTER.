@@ -22,6 +22,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Generate original arenas, soundtrack and sound effects
+        shell: bash
+        run: |
+          apt-get update -y
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3-numpy python3-pil ffmpeg
+          python3 tools/generate_assets.py
+          echo "GENERATED_ASSET_SIZE:"
+          du -sh assets/maps assets/audio
+
       - name: Prepare Godot export environment
         shell: bash
         run: |
@@ -50,6 +59,11 @@ jobs:
           mkdir -p build
           godot --headless --path . --verbose --export-debug "Android Debug" build/TOILET-REMASTER-debug.apk
           test -s build/TOILET-REMASTER-debug.apk
+          APK_BYTES=$(stat -c%s build/TOILET-REMASTER-debug.apk)
+          APK_MB=$(awk "BEGIN { printf \"%.1f\", $APK_BYTES / 1048576 }")
+          echo "APK_SIZE_BYTES=$APK_BYTES" >> "$GITHUB_STEP_SUMMARY"
+          echo "APK_SIZE_MB=$APK_MB" >> "$GITHUB_STEP_SUMMARY"
+          echo "Built Android APK: $APK_MB MB"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
