@@ -1,46 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" shape-rendering="crispEdges">
-  <ellipse cx="64" cy="118" rx="39" ry="7" fill="#030817" opacity=".8"/>
-  <path d="M22 104h84v9H22z" fill="#0b1b38"/>
-  <path d="M30 98h68v12H30z" fill="#172d50" stroke="#071326" stroke-width="4"/>
-  <path d="M42 89h44v13H42z" fill="#315174"/>
-  <path d="M47 75h14v18H47zM68 75h14v18H68z" fill="#1b3457" stroke="#071326" stroke-width="3"/>
-  <path d="M39 88h22v8H39zM67 88h22v8H67z" fill="#0b1628"/>
-  <path d="M35 55h58v32H35z" fill="#1b3150" stroke="#071326" stroke-width="4"/>
-  <path d="M40 51h48v10H40z" fill="#496d8d"/>
-  <path d="M29 56h17v24H29zM82 56h17v24H82z" fill="#273f62" stroke="#071326" stroke-width="3"/>
-  <path d="M33 59h9v12h-9zM86 59h9v12h-9z" fill="#68dfff"/>
-  <path d="M44 64h40v17H44z" fill="#101e36"/>
-  <path d="M49 66h30v12H49z" fill="#31587b"/>
-  <path d="M54 68h20v7H54z" fill="#47e9ff"/>
-  <path d="M22 62h11v22H22zM95 62h11v22H95z" fill="#101b31" stroke="#071326" stroke-width="3"/>
-  <path d="M28 37h70v24H28z" fill="#223955" stroke="#071326" stroke-width="4"/>
-  <path d="M34 30h58v14H34z" fill="#496c8c"/>
-  <path d="M39 34h43v4H39z" fill="#91d8f4"/>
-  <path d="M91 39h21v19H91z" fill="#0b172b" stroke="#071326" stroke-width="4"/>
-  <path d="M95 42h13v13H95z" fill="#315b7e"/>
-  <circle cx="102" cy="48" r="8" fill="#071326"/>
-  <circle cx="102" cy="48" r="5" fill="#18cfff"/>
-  <circle cx="102" cy="48" r="2" fill="#e1ffff"/>
-  <path d="M17 43h10v39H17z" fill="#102442"/>
-  <path d="M12 38h9v48h-9z" fill="#31dfff" opacity=".32"/>
-  <path d="M9 35h5v54H9z" fill="#3be7ff"/>
-  <path d="M11 45h2v9h-2zM11 69h2v9h-2z" fill="#e1ffff"/>
-  <path d="M44 13h49v24H44z" fill="#182942" stroke="#071326" stroke-width="4"/>
-  <path d="M48 9h43v8H48z" fill="#6c8ca7"/>
-  <path d="M50 18h37v14H50z" fill="#314e6c"/>
-  <path d="M55 20h15v9H55z" fill="#0a172b"/>
-  <path d="M74 20h9v9h-9z" fill="#66dfff"/>
-  <path d="M38 26h8v9h-8zM92 26h7v9h-7z" fill="#8abbd4"/>
-  <path d="M44 78h40v7H44z" fill="#0b1729"/>
-  <path d="M58 48h14v7H58z" fill="#f3cf59"/>
-  <path d="M57 49h16v3H57z" fill="#fff2a1"/>
-  <path d="M20 88l9-10 8 4-5 23H22z" fill="#172a48" stroke="#071326" stroke-width="3"/>
-  <path d="M96 86l9-8 9 10-2 19H98z" fill="#172a48" stroke="#071326" stroke-width="3"/>
-  <path d="M22 104h15v6H22zM97 104h15v6H97z" fill="#4a6b87"/>
-  <path d="M18 108h22v6H18zM92 108h22v6H92z" fill="#0a1528"/>
-  <path d="M16 45l-6 10v27l8 9 4-11V48z" fill="#1a4167" opacity=".8"/>
-  <path d="M9 55l-4 9 5 10 5-11z" fill="#2fe5ff" opacity=".65"/>
-  <path d="M8 40h8v4H8zM8 82h8v4H8z" fill="#b9faff"/>
-  <path d="M41 3h54v4H41z" fill="#8cacc0"/>
-  <path d="M44 5h48v4H44z" fill="#294461"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="160" viewBox="0 0 128 160" shape-rendering="crispEdges">
+  <ellipse cx="64" cy="151" rx="38" ry="7" fill="#020715" opacity=".8"/>
+  <!-- boots and legs -->
+  <path d="M43 111h17v27l-5 10H33l-4-7 8-8z" fill="#151c31" stroke="#050a19" stroke-width="4"/>
+  <path d="M68 111h17l8 24 11 8-3 7H70l-5-8z" fill="#20263d" stroke="#050a19" stroke-width="4"/>
+  <path d="M33 140h24l-4 9H28l-5-4zM76 141h25l8 7-5 5H72z" fill="#080f21"/>
+  <path d="M38 116h16v16H38zM72 116h14v16H72z" fill="#252c45"/>
+  <path d="M40 121h12v3H40zM74 121h11v3H74z" fill="#41536e"/>
+  <!-- coat silhouette -->
+  <path d="M43 56l-19 9-9 38 8 9 12-6 2 17 34 8 31-10 2-17 12 7 9-9-13-36-20-10z" fill="#10182e" stroke="#030918" stroke-width="5"/>
+  <path d="M43 59l-15 12-8 30 9 4 11-27zM84 60l16 9 10 30-9 5-12-27z" fill="#222b43"/>
+  <!-- shoulders/arms -->
+  <path d="M25 67l-12 21 3 19 10 8 10-7-4-15 9-20z" fill="#161f37" stroke="#050a18" stroke-width="4"/>
+  <path d="M101 67l13 22-4 18-10 8-10-7 4-15-9-20z" fill="#202941" stroke="#050a18" stroke-width="4"/>
+  <path d="M15 103l-5 8 4 11 10 3 8-8-4-10zM105 105l7 6-1 12-10 3-8-8 4-10z" fill="#101a30" stroke="#050a18" stroke-width="3"/>
+  <path d="M18 112h10v4H18zM101 113h10v4h-10z" fill="#1e456a"/>
+  <path d="M18 113h5v5h-5zM106 113h5v5h-5z" fill="#20b9ed"/>
+  <!-- jacket, lapels, shirt -->
+  <path d="M45 58l19 11 20-11 13 10-11 54H43L31 68z" fill="#111a30"/>
+  <path d="M45 59l18 13-9 28-14-28z" fill="#e1e9f4" stroke="#070e1d" stroke-width="3"/>
+  <path d="M83 59L64 72l9 28 14-28z" fill="#c6d6e8" stroke="#070e1d" stroke-width="3"/>
+  <path d="M61 70h7l4 44-8 8-8-8z" fill="#070d1d"/>
+  <path d="M61 72h6l-2 12-5-1zM62 88h4l-1 22-4-2z" fill="#47d8ff"/>
+  <path d="M52 104h24v7H52z" fill="#2a3a56"/>
+  <path d="M58 106h13v4H58z" fill="#d2a84e"/>
+  <path d="M41 117h46v8H41z" fill="#080f21"/>
+  <path d="M43 125h42v5H43z" fill="#36415b"/>
+  <!-- coat cyan seams -->
+  <path d="M29 79l-6 20 5 2 7-21zM96 78l7 22-5 2-7-22z" fill="#173958"/>
+  <path d="M25 91h5v9h-5zM99 91h5v9h-5z" fill="#21bcea"/>
+  <path d="M35 116h4v11h-4zM88 116h4v11h-4z" fill="#7028b8"/>
+  <!-- neck and camera head mount -->
+  <path d="M55 44h18v18H55z" fill="#161e33" stroke="#060c1b" stroke-width="3"/>
+  <path d="M58 47h12v9H58z" fill="#45617d"/>
+  <!-- camera head casing -->
+  <path d="M24 13l18-7h57l13 9v35l-13 9H36L23 47z" fill="#b5c6d9" stroke="#050b19" stroke-width="5"/>
+  <path d="M29 14l15-5h53l10 7v7H29z" fill="#e5eef7"/>
+  <path d="M31 25h75v23H31z" fill="#526982"/>
+  <path d="M36 29h54v18H36z" fill="#1b2b45"/>
+  <!-- front lens -->
+  <path d="M34 22h28v29H34z" fill="#09162a" stroke="#273d5b" stroke-width="3"/>
+  <path d="M38 26h20v21H38z" fill="#123d68"/>
+  <circle cx="48" cy="36" r="10" fill="#07558a"/>
+  <circle cx="48" cy="36" r="7" fill="#19bdf4"/>
+  <circle cx="48" cy="36" r="3" fill="#e4ffff"/>
+  <!-- camera side housing -->
+  <path d="M90 20h17v24H90z" fill="#647b96" stroke="#17263d" stroke-width="3"/>
+  <path d="M96 25h7v4h-7zM96 33h7v4h-7z" fill="#25c9ff"/>
+  <path d="M110 27h7v13h-7z" fill="#252540"/>
+  <path d="M113 28h4v10h-4z" fill="#a02ff0"/>
+  <!-- small highlights -->
+  <path d="M66 12h26v3H66zM71 17h17v3H71z" fill="#ffffff" opacity=".6"/>
+  <path d="M18 124h7v4h-7zM105 126h7v4h-7z" fill="#3fd6ff"/>
 </svg>
