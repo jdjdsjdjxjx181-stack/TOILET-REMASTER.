@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="360" viewBox="0 0 300 360">
+<defs><linearGradient id="c" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".36" stop-color="#d7e4f0"/><stop offset=".72" stop-color="#8ea3b8"/><stop offset="1" stop-color="#34465b"/></linearGradient><linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#fff0b0"/><stop offset=".4" stop-color="#c48b37"/><stop offset="1" stop-color="#57341b"/></linearGradient><linearGradient id="steel" x2=".7" y2="1"><stop stop-color="#5a6175"/><stop offset=".4" stop-color="#202c43"/><stop offset="1" stop-color="#090f1d"/></linearGradient><linearGradient id="skin" x2=".2" y2="1"><stop stop-color="#f0b78c"/><stop offset="1" stop-color="#8b4b45"/></linearGradient><radialGradient id="red"><stop stop-color="#fff"/><stop offset=".25" stop-color="#ff6574"/><stop offset="1" stop-color="#9b001c"/></radialGradient></defs>
+<ellipse cx="150" cy="347" rx="119" ry="12" fill="#020812" opacity=".45"/>
+<!-- cistern crown -->
+<path d="M70 56 L84 25 L219 25 L242 59 L235 163 L64 163Z" fill="url(#steel)" stroke="#10192a" stroke-width="8"/>
+<path d="M63 43 L226 43 L251 58 L241 76 L58 75Z" fill="url(#gold)" stroke="#5c3c1c" stroke-width="5"/>
+<path d="M79 34 L67 0 L102 27 L125 0 L145 27 L171 0 L190 27 L224 4 L222 42Z" fill="url(#gold)" stroke="#62401c" stroke-width="5"/>
+<path d="M99 38 L122 12 L140 37 M171 36 L193 13 L211 40" fill="none" stroke="#fff0bb" stroke-width="4"/>
+<path d="M86 91 L217 91 L210 143 L90 143Z" fill="#101c31" stroke="#6b502b" stroke-width="4"/>
+<circle cx="111" cy="123" r="11" fill="url(#red)"/><circle cx="193" cy="123" r="11" fill="url(#red)"/>
+<path d="M119 103 L183 103" stroke="#d49b44" stroke-width="6"/>
+<!-- huge neck / face -->
+<path d="M111 115 L203 115 L194 191 L171 218 L127 212 L105 177Z" fill="url(#skin)" stroke="#553737" stroke-width="5"/>
+<path d="M92 67 Q107 41 156 42 Q211 43 224 83 L215 150 L193 126 L181 97 L154 105 L121 89 L102 128Z" fill="#11151d" stroke="#090d14" stroke-width="5"/>
+<path d="M105 128 L146 114 L152 139 L110 151Z M166 140 L207 120 L214 148 L170 158Z" fill="#241920"/>
+<path d="M110 133 L147 126 L149 157 L115 163Z M171 145 L207 132 L207 160 L172 168Z" fill="#fff" stroke="#56302f" stroke-width="4"/>
+<ellipse cx="132" cy="146" rx="7" ry="11" fill="#9b0024"/><ellipse cx="189" cy="153" rx="7" ry="11" fill="#9b0024"/>
+<path d="M157 144 L145 176 L161 183 L177 168Z" fill="#985746"/>
+<path d="M103 177 Q156 150 218 178 Q207 216 161 222 Q119 214 103 177Z" fill="#1f151d" stroke="#4b282c" stroke-width="5"/>
+<path d="M117 178 L206 178 L197 194 L128 194Z" fill="#fff0d7"/>
+<path d="M139 178 L147 178 L147 195 L139 195Z M165 176 L173 176 L173 197 L165 197Z M190 179 L198 180 L197 194 L190 194Z" fill="#a78b75"/>
+<!-- colossal throne bowl -->
+<path d="M18 185 Q38 146 84 151 L231 150 Q277 155 292 197 L278 251 Q248 295 199 314 L90 309 Q44 290 23 249Z" fill="url(#c)" stroke="#34445a" stroke-width="8"/>
+<path d="M34 191 Q62 165 101 166 L229 168 Q268 174 276 199 Q271 229 237 240 L70 233 Q40 224 34 191Z" fill="#fff" stroke="#8c9fb3" stroke-width="5"/>
+<path d="M76 193 L248 192 L227 224 L91 222Z" fill="#7694ae"/>
+<!-- fused gold side armor -->
+<path d="M18 203 L49 193 L70 240 L45 268 L12 241Z M253 197 L287 205 L298 240 L267 271 L243 240Z" fill="url(#gold)" stroke="#573a1c" stroke-width="5"/>
+<path d="M35 217 L57 214 L62 239 L43 244Z M263 217 L284 221 L279 246 L258 243Z" fill="#291f28"/>
+<!-- pedestal -->
+<path d="M55 256 L256 256 L230 310 L246 344 L225 359 L73 359 L48 344 L66 309Z" fill="url(#c)" stroke="#43546a" stroke-width="7"/>
+<path d="M75 306 L230 306 L221 330 L84 330Z" fill="#fff" opacity=".8"/>
+<path d="M54 343 Q150 363 247 343" fill="none" stroke="url(#gold)" stroke-width="9"/>
+</svg>

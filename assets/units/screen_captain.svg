@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+<defs>
+<linearGradient id="coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#324b70"/><stop offset=".45" stop-color="#101e39"/><stop offset="1" stop-color="#071126"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f0f7ff"/><stop offset=".45" stop-color="#8ba8c7"/><stop offset="1" stop-color="#314866"/></linearGradient>
+<radialGradient id="screen"><stop stop-color="#bffbff"/><stop offset=".2" stop-color="#54dbff"/><stop offset="1" stop-color="#0750a2"/></radialGradient>
+<linearGradient id="glow" x2="0" y2="1"><stop stop-color="#54eaff"/><stop offset="1" stop-color="#1472df"/></linearGradient>
+</defs>
+<ellipse cx="121" cy="286" rx="80" ry="10" fill="#020914" opacity=".42"/>
+<!-- coat tails and legs -->
+<path d="M75 164 L115 159 L153 166 L165 248 L146 271 L112 269 L91 272 L68 251Z" fill="url(#coat)" stroke="#071225" stroke-width="5"/>
+<path d="M84 240 L116 240 L111 276 L103 291 L70 291 L66 282Z M126 240 L157 235 L172 276 L165 291 L131 291 L123 281Z" fill="#111d32" stroke="#050d1c" stroke-width="5"/>
+<path d="M65 280 L105 280 L112 294 L65 297 L55 290Z M131 280 L165 278 L181 291 L174 298 L126 295Z" fill="#070e1c" stroke="#536985" stroke-width="3"/>
+<path d="M72 286 L103 286 L101 291 L70 292Z M137 285 L164 284 L171 290 L138 291Z" fill="#24d9ff"/>
+<!-- torso jacket -->
+<path d="M77 91 L111 80 L150 88 L171 121 L163 205 L142 228 L91 225 L65 201 L61 122Z" fill="url(#coat)" stroke="#08142b" stroke-width="6"/>
+<path d="M83 99 L112 114 L100 177 L69 166 L65 125Z" fill="#344c70" stroke="#0a1730" stroke-width="4"/>
+<path d="M145 99 L119 114 L134 177 L163 163 L166 124Z" fill="#223b60" stroke="#0a1730" stroke-width="4"/>
+<path d="M109 111 L129 111 L143 205 L118 223 L96 204Z" fill="#0b1830"/>
+<path d="M111 126 L128 126 L133 171 L116 181Z" fill="#f2f5f9"/>
+<path d="M114 132 L127 132 L131 173 L119 182Z" fill="#1e6daf"/>
+<path d="M101 188 L141 188 L146 199 L96 199Z" fill="#607b9c"/>
+<path d="M106 204 L135 204 L138 214 L103 214Z" fill="#20d9fb"/>
+<!-- arms -->
+<path d="M68 104 L48 113 L31 151 L41 183 L64 179 L83 136Z M163 105 L185 111 L204 149 L194 181 L171 177 L154 137Z" fill="url(#coat)" stroke="#08142b" stroke-width="5"/>
+<path d="M35 165 L26 195 L38 211 L58 208 L67 189 L51 176Z M185 164 L207 178 L211 199 L194 215 L174 202 L171 183Z" fill="#182c4d" stroke="#071326" stroke-width="4"/>
+<path d="M36 190 L56 190 L59 201 L38 204Z M183 188 L202 190 L202 202 L183 202Z" fill="#b9d1e7"/>
+<!-- shoulders -->
+<path d="M57 91 L77 78 L96 91 L91 119 L65 125 L49 108Z M151 90 L174 81 L193 99 L183 122 L158 122 L144 105Z" fill="#405a7d" stroke="#0a1730" stroke-width="5"/>
+<path d="M61 98 L77 88 L87 98 L65 110Z M158 96 L176 89 L185 101 L164 111Z" fill="#21caff"/>
+<!-- head/CRT -->
+<path d="M54 18 L72 9 L164 9 L184 23 L179 77 L165 91 L70 88 L54 73Z" fill="url(#metal)" stroke="#07152a" stroke-width="6" stroke-linejoin="round"/>
+<path d="M64 24 L77 17 L158 17 L170 26 L168 65 L157 75 L73 73 L64 63Z" fill="#0a1830" stroke="#617c99" stroke-width="4"/>
+<path d="M73 30 L157 28 L157 59 L75 62Z" fill="url(#screen)"/>
+<path d="M83 49 L101 49 L112 38 L125 58 L139 43 L150 43" fill="none" stroke="#e8ffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M83 80 L155 80 L151 100 L90 102Z" fill="#172944" stroke="#07152a" stroke-width="4"/>
+<path d="M108 88 L132 88 L128 96 L111 96Z" fill="#34dffb"/>
+<path d="M72 12 L67 0 L77 6 L85 0 L90 11 M154 11 L161 0 L169 8 L175 0 L177 13" fill="none" stroke="#36dfff" stroke-width="4"/>
+<!-- tie accent -->
+<path d="M116 117 L131 117 L136 128 L126 139 L115 128Z M126 139 L135 195 L125 204 L115 195Z" fill="#f1c84d"/>
+</svg>

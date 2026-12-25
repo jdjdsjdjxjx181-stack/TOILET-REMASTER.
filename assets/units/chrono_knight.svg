@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+<defs><linearGradient id="bronze" x2=".7" y2="1"><stop stop-color="#f0d39a"/><stop offset=".42" stop-color="#987443"/><stop offset="1" stop-color="#343344"/></linearGradient><radialGradient id="dial"><stop stop-color="#e9ffff"/><stop offset=".35" stop-color="#54dff5"/><stop offset="1" stop-color="#164c75"/></radialGradient><linearGradient id="cape" x2=".8" y2="1"><stop stop-color="#315d89"/><stop offset="1" stop-color="#0b1c39"/></linearGradient></defs>
+<ellipse cx="120" cy="288" rx="83" ry="10" fill="#020812" opacity=".45"/>
+<!-- cape -->
+<path d="M72 95 L45 118 L35 224 L70 277 L118 253 L166 277 L205 224 L195 118 L163 95Z" fill="url(#cape)" stroke="#101c31" stroke-width="5"/>
+<path d="M48 204 L79 226 L72 269 L47 234Z M192 204 L160 226 L168 269 L195 234Z" fill="#3c74a3"/>
+<!-- legs -->
+<path d="M77 174 L115 173 L112 245 L98 275 L67 273 L62 252Z M128 173 L166 171 L178 248 L195 270 L181 284 L143 274 L130 250Z" fill="url(#bronze)" stroke="#181927" stroke-width="5"/>
+<path d="M62 251 L99 255 L107 287 L96 295 L51 291 L45 279Z M142 250 L183 254 L201 280 L190 294 L139 289 L132 278Z" fill="#1a2437" stroke="#101321" stroke-width="5"/>
+<path d="M67 264 L98 267 L94 276 L63 274Z M150 262 L180 268 L186 277 L151 274Z" fill="#5be0f0"/>
+<!-- torso armor -->
+<path d="M67 89 L109 72 L155 85 L177 123 L166 208 L145 230 L82 226 L57 201 L54 124Z" fill="url(#bronze)" stroke="#211c2b" stroke-width="6"/>
+<path d="M74 107 L106 94 L117 131 L91 175 L61 159Z M156 105 L177 128 L167 163 L143 180 L131 135Z" fill="#4a5871" stroke="#1b2132" stroke-width="4"/>
+<path d="M106 105 L139 105 L151 204 L120 227 L91 202Z" fill="#142039"/>
+<circle cx="121" cy="160" r="24" fill="#1b263b" stroke="#e5c27b" stroke-width="5"/>
+<circle cx="121" cy="160" r="17" fill="url(#dial)"/>
+<path d="M121 145 L121 160 L136 168 M121 160 L109 177" fill="none" stroke="#eaffff" stroke-width="4" stroke-linecap="round"/>
+<circle cx="121" cy="160" r="4" fill="#fff"/>
+<path d="M84 194 L158 194 L151 205 L88 205Z" fill="#d9b36b"/>
+<!-- arms -->
+<path d="M61 106 L39 124 L28 166 L43 195 L70 182 L83 140Z M176 106 L199 123 L212 165 L197 195 L170 183 L157 140Z" fill="url(#bronze)" stroke="#201d2b" stroke-width="5"/>
+<path d="M36 165 L25 196 L40 218 L62 211 L73 190 L56 176Z M200 164 L215 193 L204 218 L181 220 L169 195 L184 178Z" fill="#3e4c67" stroke="#141a28" stroke-width="4"/>
+<!-- shoulders / gears -->
+<path d="M51 82 L77 65 L100 89 L89 117 L59 124 L41 103Z M148 87 L172 65 L199 85 L193 115 L163 123 L143 105Z" fill="#8d7046" stroke="#24202d" stroke-width="5"/>
+<circle cx="75" cy="96" r="12" fill="#282b3c" stroke="#e5c47b" stroke-width="4"/>
+<circle cx="174" cy="96" r="12" fill="#282b3c" stroke="#e5c47b" stroke-width="4"/>
+<circle cx="75" cy="96" r="4" fill="#4fe3f7"/><circle cx="174" cy="96" r="4" fill="#4fe3f7"/>
+<!-- clock head -->
+<path d="M73 18 L93 8 L146 8 L166 24 L165 83 L145 101 L92 101 L72 82Z" fill="#343746" stroke="#171a27" stroke-width="6"/>
+<circle cx="119" cy="53" r="39" fill="url(#bronze)" stroke="#181a28" stroke-width="5"/>
+<circle cx="119" cy="53" r="30" fill="url(#dial)" stroke="#e6d39c" stroke-width="4"/>
+<circle cx="119" cy="53" r="3.5" fill="#fff"/>
+<path d="M119 28 L119 53 L140 64 M119 53 L101 70" fill="none" stroke="#f4ffff" stroke-width="4" stroke-linecap="round"/>
+<path d="M119 9 L128 0 L136 12 L145 2 L149 18 L165 25" fill="none" stroke="#edcd7e" stroke-width="5"/>
+</svg>

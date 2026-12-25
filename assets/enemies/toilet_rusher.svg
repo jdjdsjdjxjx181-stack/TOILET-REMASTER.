@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+<defs><linearGradient id="c" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".4" stop-color="#dfeef8"/><stop offset="1" stop-color="#7894aa"/></linearGradient><linearGradient id="s" x2=".2" y2="1"><stop stop-color="#f3be8c"/><stop offset="1" stop-color="#a55c4d"/></linearGradient><radialGradient id="jet"><stop stop-color="#eeffff"/><stop offset=".3" stop-color="#4beaff"/><stop offset="1" stop-color="#0872a5"/></radialGradient></defs>
+<ellipse cx="120" cy="287" rx="80" ry="9" fill="#020914" opacity=".32"/>
+<!-- slim cistern -->
+<path d="M88 36 Q94 18 115 18 L189 18 Q209 21 210 42 L197 145 L92 145 L77 96Z" fill="url(#c)" stroke="#597d97" stroke-width="5"/>
+<path d="M83 28 L200 28 L213 39 L208 53 L82 51Z" fill="#fff" stroke="#99b8ce" stroke-width="4"/>
+<path d="M99 70 L195 70 L187 120 L103 120Z" fill="#d0e7f2"/>
+<!-- integrated propulsion ports on cistern sides; no limbs -->
+<path d="M84 68 L54 81 L43 111 L84 119 L100 100Z M205 68 L234 82 L246 112 L205 120 L190 100Z" fill="#3f5d76" stroke="#142f46" stroke-width="4"/>
+<circle cx="68" cy="100" r="12" fill="url(#jet)" stroke="#dffbff" stroke-width="3"/><circle cx="222" cy="100" r="12" fill="url(#jet)" stroke="#dffbff" stroke-width="3"/>
+<path d="M57 100 L24 117 L44 130 L70 114Z M232 100 L263 117 L244 131 L219 115Z" fill="#37dfff" opacity=".58"/>
+<!-- human head -->
+<path d="M116 100 L182 100 L177 168 L156 185 L127 180 L112 151Z" fill="url(#s)" stroke="#70453b" stroke-width="4"/>
+<path d="M102 57 Q116 34 150 34 Q191 37 200 68 L194 124 Q181 153 153 157 Q119 151 105 127Z" fill="url(#s)" stroke="#70453b" stroke-width="4"/>
+<path d="M102 79 Q105 47 138 31 Q178 26 201 56 L204 85 L185 71 L168 57 L147 67 L121 54Z" fill="#151d2b"/>
+<path d="M111 94 L141 84 L147 103 L115 111Z M159 102 L187 89 L191 110 L162 118Z" fill="#24202a"/>
+<path d="M115 98 L141 92 L144 113 L119 118Z M163 110 L186 101 L186 121 L164 124Z" fill="#f4ffff" stroke="#435d70" stroke-width="3"/>
+<ellipse cx="131" cy="107" rx="5" ry="8" fill="#08354e"/><ellipse cx="174" cy="114" rx="5" ry="8" fill="#08354e"/>
+<path d="M151 111 L143 132 L156 138 L165 130Z" fill="#a65f4c"/>
+<path d="M111 132 Q148 114 190 131 Q178 159 151 160 Q124 154 111 132Z" fill="#271922" stroke="#633b38" stroke-width="3"/>
+<path d="M121 133 L184 132 L176 146 L126 146Z" fill="#f8efd9"/>
+<!-- aerodynamic ceramic bowl -->
+<path d="M43 149 Q58 132 90 134 L214 134 Q242 140 252 163 L234 197 Q210 219 184 225 L88 219 Q58 209 43 180Z" fill="url(#c)" stroke="#63849b" stroke-width="5"/>
+<path d="M58 154 Q82 141 111 144 L215 144 Q238 148 242 165 Q233 184 214 187 L86 182 Q62 175 58 154Z" fill="#fff" stroke="#a6c0d3" stroke-width="4"/>
+<path d="M79 156 L220 155 L208 176 L91 175Z" fill="#7be8fa"/>
+<path d="M74 192 L223 191 L207 227 L222 256 L206 271 L97 268 L78 251 L93 225Z" fill="url(#c)" stroke="#63849b" stroke-width="5"/>
+<path d="M100 232 L206 232 L200 249 L105 249Z" fill="#fff" opacity=".78"/>
+<path d="M54 162 L43 170 M230 162 L247 171" stroke="#45dfff" stroke-width="5"/>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+<defs><linearGradient id="green" x2=".7" y2="1"><stop stop-color="#b7e7d4"/><stop offset=".4" stop-color="#477f78"/><stop offset="1" stop-color="#142d39"/></linearGradient><radialGradient id="core"><stop stop-color="#f4fff5"/><stop offset=".32" stop-color="#6bffb3"/><stop offset="1" stop-color="#116a60"/></radialGradient><linearGradient id="white" x2="0" y2="1"><stop stop-color="#f7ffff"/><stop offset="1" stop-color="#70879b"/></linearGradient></defs>
+<ellipse cx="119" cy="288" rx="83" ry="10" fill="#020812" opacity=".4"/>
+<!-- drones -->
+<path d="M45 74 L19 55 M195 72 L222 50" stroke="#50eaa7" stroke-width="4"/>
+<path d="M11 40 L37 27 L55 44 L45 68 L18 64Z M189 39 L215 24 L232 43 L220 67 L194 62Z" fill="#263e4d" stroke="#0a222e" stroke-width="5"/>
+<circle cx="33" cy="47" r="8" fill="url(#core)"/><circle cx="210" cy="45" r="8" fill="url(#core)"/>
+<path d="M32 79 L47 70 L60 83 M207 77 L191 69 L179 85" fill="none" stroke="#54f3a5" stroke-width="4"/>
+<!-- backpack -->
+<path d="M152 95 L186 106 L190 183 L167 202 L148 173Z" fill="#234e53" stroke="#0b2630" stroke-width="6"/>
+<path d="M161 117 L183 123 L181 164 L162 170Z" fill="#0b2936"/>
+<path d="M166 128 L180 132 L179 153 L165 157Z" fill="#61f7a3"/>
+<!-- legs -->
+<path d="M75 174 L111 173 L108 246 L92 277 L62 275 L57 252Z M128 174 L165 171 L178 247 L194 270 L180 283 L143 275 L130 250Z" fill="url(#green)" stroke="#0b2429" stroke-width="5"/>
+<path d="M57 252 L95 255 L102 286 L91 295 L45 291 L39 280Z M144 251 L183 255 L202 281 L191 295 L140 291 L133 278Z" fill="#153541" stroke="#0a202b" stroke-width="5"/>
+<path d="M63 264 L94 266 L90 276 L60 273Z M151 264 L182 269 L188 278 L152 274Z" fill="#60f4a8"/>
+<!-- torso -->
+<path d="M67 91 L108 73 L154 84 L177 119 L167 207 L143 230 L80 226 L55 202 L54 125Z" fill="url(#green)" stroke="#0b2630" stroke-width="6"/>
+<path d="M76 111 L109 98 L118 139 L89 175 L61 157Z M154 108 L177 125 L168 163 L145 178 L133 139Z" fill="#dcebe8" stroke="#31525d" stroke-width="4"/>
+<path d="M107 107 L141 107 L151 205 L120 226 L91 202Z" fill="#14333d"/>
+<circle cx="120" cy="158" r="24" fill="#12323b" stroke="#68e8a4" stroke-width="5"/>
+<circle cx="120" cy="158" r="16" fill="url(#core)"/>
+<path d="M84 191 L157 191 L153 205 L88 205Z" fill="#152e38"/>
+<path d="M92 209 L144 209 L138 218 L98 218Z" fill="#68f7ac"/>
+<!-- arms -->
+<path d="M60 107 L37 123 L26 165 L42 197 L68 182 L83 140Z M178 107 L201 124 L214 166 L197 196 L172 182 L157 139Z" fill="url(#green)" stroke="#092530" stroke-width="5"/>
+<path d="M34 166 L23 196 L39 220 L63 212 L72 190 L55 177Z M202 165 L216 194 L205 219 L182 222 L169 195 L185 178Z" fill="#2a5b5c" stroke="#09232c" stroke-width="4"/>
+<!-- head: service visor -->
+<path d="M78 20 L96 8 L145 8 L164 25 L162 78 L144 96 L93 94 L76 77Z" fill="#2d4650" stroke="#0b242d" stroke-width="6"/>
+<path d="M88 31 L151 30 L152 66 L139 76 L98 76 L87 65Z" fill="#0c2532" stroke="#79dba9" stroke-width="4"/>
+<path d="M96 40 L144 39 L141 59 L97 60Z" fill="url(#core)"/>
+<circle cx="107" cy="51" r="4" fill="#fff"/><circle cx="132" cy="51" r="4" fill="#fff"/>
+<path d="M103 80 L139 80 L146 101 L98 101Z" fill="#193944" stroke="#0b242d" stroke-width="4"/>
+<path d="M109 87 L135 87 L132 94 L111 94Z" fill="#5df3a4"/>
+<path d="M117 10 L120 0 L135 5 L138 14" fill="none" stroke="#d7c17e" stroke-width="4"/>
+<circle cx="136" cy="7" r="5" fill="#5bf2a1"/>
+</svg>

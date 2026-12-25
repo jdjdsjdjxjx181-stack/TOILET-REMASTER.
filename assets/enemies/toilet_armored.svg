@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+<defs><linearGradient id="c" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".36" stop-color="#cdd8e4"/><stop offset="1" stop-color="#60748b"/></linearGradient><linearGradient id="m" x2=".8" y2="1"><stop stop-color="#8799ad"/><stop offset=".4" stop-color="#34445a"/><stop offset="1" stop-color="#111e30"/></linearGradient><linearGradient id="s" x2=".2" y2="1"><stop stop-color="#eeb58b"/><stop offset="1" stop-color="#8a5148"/></linearGradient><radialGradient id="r"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ff5c6e"/><stop offset="1" stop-color="#810b28"/></radialGradient></defs>
+<ellipse cx="120" cy="289" rx="92" ry="10" fill="#020812" opacity=".42"/>
+<!-- reinforced cistern -->
+<path d="M77 41 L94 18 L193 18 L216 45 L209 150 L84 148Z" fill="url(#m)" stroke="#121a29" stroke-width="7"/>
+<path d="M82 34 L198 34 L220 47 L214 63 L76 62Z" fill="#d9e3ed" stroke="#45566b" stroke-width="5"/>
+<path d="M100 78 L194 78 L191 126 L96 126Z" fill="#1a2c42" stroke="#73889c" stroke-width="4"/>
+<path d="M104 85 L190 85" stroke="#28dff3" stroke-width="7"/>
+<circle cx="112" cy="110" r="8" fill="url(#r)"/><circle cx="181" cy="110" r="8" fill="url(#r)"/>
+<!-- helmeted head -->
+<path d="M115 103 L185 103 L177 166 L159 184 L129 180 L112 153Z" fill="url(#s)" stroke="#523b39" stroke-width="4"/>
+<path d="M96 62 L117 37 L181 37 L202 62 L194 115 L180 97 L164 80 L144 86 L116 78 L106 109Z" fill="#111a2a" stroke="#090f1c" stroke-width="5"/>
+<path d="M110 95 L142 86 L148 105 L114 114Z M160 104 L190 92 L194 113 L164 122Z" fill="#231c25"/>
+<path d="M115 99 L142 92 L144 115 L117 120Z M164 110 L190 103 L189 123 L165 127Z" fill="#fff" stroke="#573d3a" stroke-width="3"/>
+<ellipse cx="131" cy="108" rx="5" ry="8" fill="#b10027"/><ellipse cx="176" cy="116" rx="5" ry="8" fill="#b10027"/>
+<path d="M151 110 L143 132 L156 138 L166 130Z" fill="#9b5b4b"/>
+<path d="M109 134 Q147 115 192 132 Q182 160 151 162 Q121 157 109 134Z" fill="#25181f" stroke="#583634" stroke-width="4"/>
+<path d="M119 135 L184 134 L175 148 L126 148Z" fill="#f7e9d4"/>
+<!-- armoured bowl/rim -->
+<path d="M27 150 L63 128 L216 128 L254 153 L251 190 L220 222 L187 233 L84 228 L45 207Z" fill="url(#c)" stroke="#293b52" stroke-width="7"/>
+<path d="M42 154 L79 139 L209 139 L242 155 L237 180 L213 193 L76 188 L50 174Z" fill="#fff" stroke="#61778d" stroke-width="5"/>
+<path d="M72 158 L223 157 L210 180 L84 180Z" fill="#85a6c2"/>
+<path d="M29 166 L61 173 L81 213 L53 231 L24 207Z M224 170 L255 162 L270 196 L242 232 L216 210Z" fill="url(#m)" stroke="#172639" stroke-width="5"/>
+<path d="M43 184 L67 190 L72 207 L50 204Z M236 187 L255 181 L255 202 L236 213Z" fill="#35d8ed"/>
+<path d="M65 196 L219 196 L204 235 L219 264 L200 280 L96 279 L73 261 L90 232Z" fill="url(#m)" stroke="#18283e" stroke-width="6"/>
+<path d="M99 235 L205 235 L201 253 L103 253Z" fill="#aebfd0"/>
+</svg>

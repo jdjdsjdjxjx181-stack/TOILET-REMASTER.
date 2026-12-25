@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+<defs><linearGradient id="c" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".42" stop-color="#dae9f4"/><stop offset="1" stop-color="#7c92aa"/></linearGradient><linearGradient id="steel" x2=".8" y2="1"><stop stop-color="#8ca7c4"/><stop offset=".48" stop-color="#293d5d"/><stop offset="1" stop-color="#111b30"/></linearGradient><linearGradient id="s" x2=".2" y2="1"><stop stop-color="#f1bb92"/><stop offset="1" stop-color="#96544c"/></linearGradient><radialGradient id="v"><stop stop-color="#f8f2ff"/><stop offset=".3" stop-color="#b368ff"/><stop offset="1" stop-color="#3c1680"/></radialGradient></defs>
+<ellipse cx="120" cy="287" rx="86" ry="10" fill="#020812" opacity=".4"/>
+<!-- levitation halo -->
+<ellipse cx="120" cy="144" rx="112" ry="82" fill="none" stroke="#874cff" stroke-width="10" opacity=".85"/>
+<ellipse cx="120" cy="144" rx="96" ry="68" fill="none" stroke="#38dfff" stroke-width="4" opacity=".9"/>
+<path d="M16 124 L32 93 L48 124 L32 150Z M192 124 L208 92 L225 124 L208 150Z" fill="#314b69" stroke="#9e62fa" stroke-width="4"/>
+<!-- dark tank -->
+<path d="M85 37 Q91 18 113 18 L190 18 Q212 24 212 46 L199 145 L85 143Z" fill="url(#steel)" stroke="#14223a" stroke-width="6"/>
+<path d="M82 29 L197 29 L216 43 L211 58 L80 57Z" fill="#d8e6f4" stroke="#445a75" stroke-width="4"/>
+<path d="M102 74 L194 74 L186 122 L100 122Z" fill="#142843" stroke="#56758d" stroke-width="3"/>
+<path d="M112 87 L181 87 L178 102 L113 102Z" fill="url(#v)"/>
+<circle cx="126" cy="112" r="7" fill="#3eeaff"/><circle cx="170" cy="112" r="7" fill="#3eeaff"/>
+<!-- neck/head under astro visor -->
+<path d="M113 102 L184 102 L178 166 L159 184 L128 179 L111 153Z" fill="url(#s)" stroke="#604143" stroke-width="4"/>
+<path d="M99 59 Q109 33 150 34 Q193 36 201 67 L194 123 L180 100 L166 81 L143 86 L118 76 L106 107Z" fill="#111b2d" stroke="#090f1d" stroke-width="5"/>
+<path d="M110 94 L142 84 L148 105 L115 113Z M159 102 L188 89 L191 110 L163 120Z" fill="#241f30"/>
+<path d="M115 99 L142 91 L145 114 L118 120Z M164 109 L188 101 L188 121 L165 126Z" fill="#fbffff" stroke="#3b5267" stroke-width="3"/>
+<ellipse cx="131" cy="108" rx="5" ry="8" fill="#7815a6"/><ellipse cx="175" cy="116" rx="5" ry="8" fill="#7815a6"/>
+<path d="M151 110 L144 132 L156 138 L166 129Z" fill="#a15f52"/>
+<path d="M110 134 Q149 115 191 132 Q181 160 151 162 Q122 157 110 134Z" fill="#241a26" stroke="#56373c" stroke-width="3"/>
+<path d="M120 135 L184 134 L177 147 L127 148Z" fill="#f6e8d8"/>
+<!-- saucer toilet bowl -->
+<path d="M36 151 Q56 128 88 133 L214 132 Q243 137 253 163 L235 197 Q211 222 183 224 L86 220 Q55 210 36 181Z" fill="url(#c)" stroke="#435d7c" stroke-width="5"/>
+<path d="M53 157 Q77 141 108 144 L215 144 Q238 148 241 164 Q235 184 213 189 L84 182 Q57 176 53 157Z" fill="#fff" stroke="#9bb3c8" stroke-width="4"/>
+<path d="M78 160 L222 159 L208 179 L88 177Z" fill="url(#v)"/>
+<path d="M68 195 L222 194 L207 230 L222 258 L205 274 L95 271 L76 253 L94 227Z" fill="url(#c)" stroke="#50677f" stroke-width="5"/>
+<path d="M98 233 L206 233 L201 251 L102 251Z" fill="#fff" opacity=".78"/>
+<path d="M93 266 L147 281 L199 266" fill="none" stroke="#44dfff" stroke-width="5" opacity=".85"/>
+</svg>

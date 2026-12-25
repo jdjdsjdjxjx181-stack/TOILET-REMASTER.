@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+<defs><linearGradient id="armor" x2=".8" y2="1"><stop stop-color="#515567"/><stop offset=".4" stop-color="#202638"/><stop offset="1" stop-color="#0b1220"/></linearGradient><radialGradient id="speaker"><stop stop-color="#fff3c1"/><stop offset=".18" stop-color="#ff9a3e"/><stop offset=".6" stop-color="#e44b17"/><stop offset="1" stop-color="#371522"/></radialGradient><linearGradient id="orange" x2="0" y2="1"><stop stop-color="#ffc16a"/><stop offset="1" stop-color="#e54a13"/></linearGradient></defs>
+<ellipse cx="120" cy="289" rx="85" ry="10" fill="#020812" opacity=".45"/>
+<!-- legs -->
+<path d="M71 175 L113 176 L109 248 L91 280 L57 279 L52 260Z M125 174 L165 170 L182 247 L198 270 L183 284 L143 275 L130 250Z" fill="url(#armor)" stroke="#080f1c" stroke-width="6"/>
+<path d="M51 258 L95 259 L102 286 L91 295 L43 292 L34 281Z M143 256 L184 262 L203 285 L193 295 L138 291 L132 277Z" fill="#111a2a" stroke="#050b16" stroke-width="5"/>
+<path d="M57 270 L91 270 L87 279 L54 278Z M151 269 L183 275 L188 283 L152 279Z" fill="#ff762b"/>
+<!-- torso -->
+<path d="M58 90 L103 73 L148 78 L182 108 L175 211 L150 232 L83 232 L55 208 L47 124Z" fill="url(#armor)" stroke="#080e19" stroke-width="7"/>
+<path d="M71 111 L103 97 L111 146 L84 178 L57 154Z M154 99 L180 118 L169 161 L141 177 L132 133Z" fill="#40475a" stroke="#141a28" stroke-width="5"/>
+<path d="M100 113 L140 112 L153 204 L124 228 L90 205Z" fill="#121b2c"/>
+<path d="M104 137 L138 137 L144 163 L99 163Z" fill="#e9571d"/>
+<path d="M110 174 L136 174 L139 205 L107 205Z" fill="#ff8a2c"/>
+<!-- huge speaker shoulders -->
+<path d="M33 59 L66 32 L105 44 L106 99 L71 120 L35 101Z M135 44 L174 30 L211 58 L206 105 L170 122 L135 97Z" fill="#262b3c" stroke="#080e19" stroke-width="7"/>
+<path d="M45 62 L68 47 L92 56 L93 87 L68 100 L44 88Z M151 56 L176 45 L199 64 L195 89 L170 102 L149 86Z" fill="#101825" stroke="#687084" stroke-width="3"/>
+<circle cx="69" cy="74" r="19" fill="url(#speaker)" stroke="#ff9c4c" stroke-width="4"/>
+<circle cx="69" cy="74" r="8" fill="#111a2b"/>
+<circle cx="176" cy="75" r="19" fill="url(#speaker)" stroke="#ff9c4c" stroke-width="4"/>
+<circle cx="176" cy="75" r="8" fill="#111a2b"/>
+<!-- arms / heavy gauntlets -->
+<path d="M53 113 L29 126 L16 176 L31 203 L61 194 L77 148Z M185 114 L212 126 L225 173 L210 205 L180 195 L165 149Z" fill="url(#armor)" stroke="#070e19" stroke-width="6"/>
+<path d="M23 171 L12 199 L26 226 L53 227 L66 205 L48 183Z M211 171 L230 194 L225 220 L199 232 L180 211 L194 184Z" fill="#252c3b" stroke="#070e19" stroke-width="5"/>
+<path d="M28 202 L53 202 L56 215 L30 216Z M190 203 L213 202 L211 217 L189 217Z" fill="url(#orange)"/>
+<!-- head: central audio core -->
+<path d="M92 21 L109 12 L139 12 L154 26 L153 59 L141 76 L103 76 L90 59Z" fill="#202738" stroke="#090f1c" stroke-width="6"/>
+<path d="M104 28 L141 28 L145 54 L120 67 L100 53Z" fill="#0a1525" stroke="#7d8394" stroke-width="3"/>
+<circle cx="123" cy="47" r="17" fill="url(#speaker)" stroke="#ffb05b" stroke-width="3"/>
+<circle cx="123" cy="47" r="6" fill="#141c2c"/>
+<path d="M107 80 L140 80 L148 100 L98 100Z" fill="#181f30" stroke="#080f1c" stroke-width="4"/>
+<path d="M106 88 L140 88 L135 95 L111 95Z" fill="#ff762b"/>
+</svg>
