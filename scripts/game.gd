@@ -62,6 +62,12 @@ var towers: Array[Dictionary] = []
 var projectiles: Array[Dictionary] = []
 var unit_textures: Array[Texture2D] = []
 var enemy_textures: Dictionary = {}
+var map_textures: Array = []
+var music_player: AudioStreamPlayer
+var sfx_player: AudioStreamPlayer
+var music_tracks: Array = []
+var boss_music: AudioStreamOggVorbis
+var sfx_streams: Dictionary = {}
 var next_enemy_id := 1
 var gold := 620
 var lives := 22
@@ -121,7 +127,70 @@ func _ready() -> void:
 	_apply_difficulty(1, false)
 	_update_all_ui()
 	_set_status(status_message)
+	_set_music_for_map()
 	queue_redraw()
+
+
+func _load_resources() -> void:
+	for unit in UNIT_DATA:
+		unit_textures.append(load(str(unit["sprite"])) as Texture2D)
+	for key in ENEMY_SPRITES.keys():
+		enemy_textures[key] = load(str(ENEMY_SPRITES[key])) as Texture2D
+	var map_paths := [
+		"res://assets/maps/city_arena.png",
+		"res://assets/maps/desert_arena.png",
+		"res://assets/maps/orbital_arena.png"
+	]
+	for path in map_paths:
+		map_textures.append(load(path) as Texture2D if ResourceLoader.exists(path) else null)
+	music_player = AudioStreamPlayer.new()
+	music_player.volume_db = -17.0
+	add_child(music_player)
+	sfx_player = AudioStreamPlayer.new()
+	sfx_player.volume_db = -9.0
+	add_child(sfx_player)
+	var music_paths := [
+		"res://assets/audio/city_synthwave.ogg",
+		"res://assets/audio/desert_pulse.ogg",
+		"res://assets/audio/orbital_ambient.ogg"
+	]
+	for path in music_paths:
+		if ResourceLoader.exists(path):
+			var stream := load(path) as AudioStreamOggVorbis
+			if stream != null:
+				stream.loop = true
+			music_tracks.append(stream)
+		else:
+			music_tracks.append(null)
+	if ResourceLoader.exists("res://assets/audio/boss_theme.ogg"):
+		boss_music = load("res://assets/audio/boss_theme.ogg") as AudioStreamOggVorbis
+		if boss_music != null:
+			boss_music.loop = true
+	for key in ["ui_click", "unit_upgrade", "enemy_spawn", "enemy_stun", "boss_entrance", "credit_pickup", "wave_clear", "base_alert"]:
+		var path := "res://assets/audio/%s.ogg" % key
+		if ResourceLoader.exists(path):
+			sfx_streams[key] = load(path)
+
+
+func _set_music_for_map(use_boss_theme: bool = false) -> void:
+	if not is_instance_valid(music_player):
+		return
+	var stream: AudioStreamOggVorbis = boss_music if use_boss_theme else (music_tracks[map_index] if map_index < music_tracks.size() else null)
+	if stream == null:
+		return
+	if music_player.stream == stream and music_player.playing:
+		return
+	music_player.stream = stream
+	music_player.play()
+
+
+func _play_sfx(key: String) -> void:
+	if not is_instance_valid(sfx_player):
+		return
+	var stream = sfx_streams.get(key)
+	if stream != null:
+		sfx_player.stream = stream
+		sfx_player.play()
 
 
 func _process(delta: float) -> void:
@@ -511,8 +580,14 @@ func _make_button(text_value: String, minimum_size: Vector2, fill: Color) -> But
 	button.add_theme_stylebox_override("pressed", pressed)
 	button.add_theme_stylebox_override("disabled", disabled)
 	button.add_theme_stylebox_override("focus", hover)
+	button.pressed.connect(_on_generic_button_click)
 	return button
 
+
+
+
+func _on_generic_button_click() -> void:
+	_play_sfx("ui_click")
 
 func _on_map_pressed(index: int) -> void:
 	if wave_number > 0 or wave_active:
@@ -521,6 +596,7 @@ func _on_map_pressed(index: int) -> void:
 	map_index = clampi(index,0,2)
 	path_points = routes[map_index]
 	_reset_match(false)
+	_set_music_for_map()
 	_set_status("Карта «%s» выбрана. Размести отряд." % MAP_NAMES[map_index])
 	queue_redraw()
 
@@ -644,7 +720,8 @@ func _reset_match(show_message: bool) -> void:
 	_set_hotbar_selection()
 	_apply_difficulty(difficulty_index,false)
 	if show_message:
-		_set_status("Матч перезапущен. Подготовь оборону.")
+		_set_music_for_map()
+	_set_status("Матч перезапущен. Подготовь оборону.")
 	_update_all_ui()
 	queue_redraw()
 
@@ -770,6 +847,8 @@ func _spawn_boss() -> void:
 	var hp := 1900.0*_wave_health_multiplier()*(1.0+float(wave_number/5)*0.38)
 	enemies.append({"id":next_enemy_id,"kind":"boss","pos":path_points[0],"segment":0,"progress":0.0,"hp":hp,"max_hp":hp,"speed":38.0+float(wave_number)*0.9,"reward":240+wave_number*16,"slow_timer":0.0,"slow_factor":1.0,"stun_timer":0.0})
 	next_enemy_id += 1
+	_set_music_for_map(true)
+	_play_sfx("boss_entrance")
 	_set_status("БОСС НА ЛИНИИ! Переключи сильных бойцов на самую опасную цель.")
 
 
@@ -1009,6 +1088,7 @@ func _on_upgrade_pressed() -> void:
 	tower["level"] = level+1
 	tower["invested"] = int(tower["invested"])+cost
 	towers[selected_tower_index] = tower
+	_play_sfx("unit_upgrade")
 	_set_status("%s улучшен до уровня %d." % [unit["name"],level+1])
 	_update_all_ui()
 	queue_redraw()
@@ -1064,6 +1144,7 @@ func _on_target_pressed() -> void:
 	idx = (idx+1)%TARGET_MODES.size()
 	tower["priority"] = TARGET_MODES[idx]
 	towers[selected_tower_index] = tower
+	_play_sfx("ui_click")
 	_set_status("Приоритет цели: %s." % TARGET_MODES[idx])
 	_update_detail_panel()
 
@@ -1077,6 +1158,7 @@ func _on_sell_pressed() -> void:
 	gold += refund
 	towers.remove_at(selected_tower_index)
 	selected_tower_index = -1
+	_play_sfx("credit_pickup")
 	_set_status("%s продан. Возвращено %d кредитов." % [unit["name"],refund])
 	_update_all_ui()
 	queue_redraw()
@@ -1211,6 +1293,10 @@ func _draw() -> void:
 
 
 func _draw_background() -> void:
+	if map_index < map_textures.size() and map_textures[map_index] != null:
+		draw_texture_rect(map_textures[map_index], Rect2(Vector2.ZERO, WORLD_SIZE), false)
+		draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color(0.01,0.02,0.05,0.15))
+		return
 	match map_index:
 		0:
 			_draw_city_background()
