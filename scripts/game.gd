@@ -7,7 +7,7 @@ const TOWER_RELOAD := 0.72
 const TOWER_RANGE := 205.0
 const TOWER_PROJECTILE_SPEED := 470.0
 
-var path_points := PackedVector2Array([
+var city_path_points := PackedVector2Array([
 	Vector2(-45, 390),
 	Vector2(185, 390),
 	Vector2(185, 220),
@@ -17,6 +17,24 @@ var path_points := PackedVector2Array([
 	Vector2(720, 330),
 	Vector2(920, 330)
 ])
+
+var desert_path_points := PackedVector2Array([
+	Vector2(-50, 520),
+	Vector2(145, 520),
+	Vector2(145, 355),
+	Vector2(315, 355),
+	Vector2(315, 555),
+	Vector2(500, 555),
+	Vector2(500, 245),
+	Vector2(680, 245),
+	Vector2(680, 470),
+	Vector2(845, 470),
+	Vector2(845, 320),
+	Vector2(950, 320)
+])
+
+var path_points := PackedVector2Array()
+var map_index := 0
 
 var enemies: Array[Dictionary] = []
 var towers: Array[Dictionary] = []
@@ -57,10 +75,13 @@ var build_button: Button
 var wave_button: Button
 var speed_button: Button
 var reset_button: Button
+var city_map_button: Button
+var desert_map_button: Button
 var difficulty_buttons: Array[Button] = []
 
 
 func _ready() -> void:
+	path_points = city_path_points
 	tower_texture = load("res://assets/tower_guardian.svg") as Texture2D
 	enemy_texture = load("res://assets/toilet_humanoid.svg") as Texture2D
 	_build_ui()
@@ -116,41 +137,52 @@ func _build_ui() -> void:
 	root.add_child(top_panel)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
+	row.add_theme_constant_override("separation", 7)
 	top_panel.add_child(row)
 
 	var title := Label.new()
 	title.text = "TOILET REMASTER"
-	title.custom_minimum_size = Vector2(220, 0)
+	title.custom_minimum_size = Vector2(185, 0)
 	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", Color(0.43, 0.88, 1.0))
 	row.add_child(title)
 
 	stats_label = Label.new()
-	stats_label.custom_minimum_size = Vector2(205, 0)
+	stats_label.custom_minimum_size = Vector2(170, 0)
 	stats_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	stats_label.add_theme_font_size_override("font_size", 17)
 	stats_label.add_theme_color_override("font_color", Color(0.91, 0.95, 1.0))
 	row.add_child(stats_label)
 
+	city_map_button = _make_button("ГОРОД", Vector2(78, 48), Color(0.12, 0.39, 0.58))
+	city_map_button.toggle_mode = true
+	city_map_button.button_pressed = true
+	city_map_button.pressed.connect(_on_map_pressed.bind(0))
+	row.add_child(city_map_button)
+
+	desert_map_button = _make_button("ПУСТЫНЯ", Vector2(92, 48), Color(0.50, 0.30, 0.14))
+	desert_map_button.toggle_mode = true
+	desert_map_button.pressed.connect(_on_map_pressed.bind(1))
+	row.add_child(desert_map_button)
+
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
 
-	wave_button = _make_button("НАЧАТЬ ВОЛНУ", Vector2(160, 50), Color(0.12, 0.43, 0.62))
+	wave_button = _make_button("НАЧАТЬ ВОЛНУ", Vector2(145, 48), Color(0.12, 0.43, 0.62))
 	wave_button.pressed.connect(_on_wave_pressed)
 	row.add_child(wave_button)
 
-	build_button = _make_button("ПОСТРОИТЬ · 50", Vector2(155, 50), Color(0.31, 0.26, 0.62))
+	build_button = _make_button("ПОСТРОИТЬ · 50", Vector2(140, 48), Color(0.31, 0.26, 0.62))
 	build_button.pressed.connect(_on_build_pressed)
 	row.add_child(build_button)
 
-	speed_button = _make_button("СКОРОСТЬ ×1", Vector2(120, 50), Color(0.13, 0.32, 0.43))
+	speed_button = _make_button("СКОРОСТЬ ×1", Vector2(120, 48), Color(0.13, 0.32, 0.43))
 	speed_button.pressed.connect(_on_speed_pressed)
 	row.add_child(speed_button)
 
-	reset_button = _make_button("СБРОС", Vector2(100, 50), Color(0.38, 0.22, 0.34))
+	reset_button = _make_button("СБРОС", Vector2(88, 48), Color(0.38, 0.22, 0.34))
 	reset_button.pressed.connect(_on_reset_pressed)
 	row.add_child(reset_button)
 
@@ -258,24 +290,43 @@ func _make_button(label_text: String, minimum_size: Vector2, fill: Color) -> But
 	button.custom_minimum_size = minimum_size
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_size_override("font_size", 15)
-	button.add_theme_color_override("font_color", Color.WHITE)
+	button.add_theme_color_override("font_color", Color(0.96, 0.98, 1.0))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_color_override("font_pressed_color", Color(0.78, 0.91, 1.0))
 
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = fill
-	normal.border_color = Color(0.43, 0.82, 1.0, 0.9)
+	normal.bg_color = fill.darkened(0.08)
+	normal.border_color = fill.lightened(0.52)
 	normal.set_border_width_all(2)
-	normal.set_corner_radius_all(10)
+	normal.set_corner_radius_all(12)
+	normal.shadow_color = Color(0.005, 0.01, 0.05, 0.72)
+	normal.shadow_size = 6
+	normal.shadow_offset = Vector2(0, 4)
+	normal.content_margin_left = 7
+	normal.content_margin_right = 7
+	normal.content_margin_top = 5
+	normal.content_margin_bottom = 5
 
 	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = fill.lightened(0.16)
+	hover.bg_color = fill.lightened(0.12)
+	hover.border_color = Color(0.62, 0.91, 1.0)
+	hover.set_border_width_all(3)
+	hover.shadow_size = 9
 
 	var pressed := normal.duplicate() as StyleBoxFlat
-	pressed.bg_color = fill.darkened(0.18)
+	pressed.bg_color = fill.darkened(0.24)
+	pressed.shadow_size = 2
+	pressed.shadow_offset = Vector2(0, 1)
+
+	var disabled := normal.duplicate() as StyleBoxFlat
+	disabled.bg_color = Color(0.08, 0.10, 0.18, 0.8)
+	disabled.border_color = Color(0.24, 0.30, 0.43, 0.7)
 
 	button.add_theme_stylebox_override("normal", normal)
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("pressed", pressed)
-	button.add_theme_stylebox_override("focus", normal)
+	button.add_theme_stylebox_override("disabled", disabled)
+	button.add_theme_stylebox_override("focus", hover)
 	return button
 
 
@@ -283,6 +334,37 @@ func _on_difficulty_pressed(index: int) -> void:
 	if wave_started:
 		return
 	_apply_difficulty(index, true)
+
+
+func _on_map_pressed(index: int) -> void:
+	if wave_started:
+		return
+	_apply_map(index, true)
+
+
+func _apply_map(index: int, show_message: bool) -> void:
+	map_index = clampi(index, 0, 1)
+	path_points = city_path_points if map_index == 0 else desert_path_points
+	towers.clear()
+	enemies.clear()
+	bullets.clear()
+	selected_tower_index = -1
+	selected_enemy_id = -1
+	build_mode = false
+	build_button.text = "ПОСТРОИТЬ · 50"
+	wave_button.disabled = false
+	wave_button.text = "НАЧАТЬ ВОЛНУ"
+	if is_instance_valid(city_map_button):
+		city_map_button.button_pressed = map_index == 0
+		city_map_button.disabled = wave_started
+	if is_instance_valid(desert_map_button):
+		desert_map_button.button_pressed = map_index == 1
+		desert_map_button.disabled = wave_started
+	_apply_difficulty(difficulty_index, false)
+	_update_unit_panel()
+	if show_message:
+		_set_status("Выбрана карта: %s. Новая дорога длиннее и имеет больше поворотов." % ("Город" if map_index == 0 else "Пустыня"))
+	queue_redraw()
 
 
 func _apply_difficulty(index: int, show_message: bool) -> void:
@@ -335,6 +417,8 @@ func _on_wave_pressed() -> void:
 	spawn_timer = 0.15
 	wave_button.disabled = true
 	wave_button.text = "ВОЛНА ИДЁТ"
+	city_map_button.disabled = true
+	desert_map_button.disabled = true
 	for button in difficulty_buttons:
 		button.disabled = true
 	_set_status("ВНИМАНИЕ: туалетные нарушители приближаются к ядру базы!")
@@ -379,6 +463,10 @@ func _on_reset_pressed() -> void:
 	wave_button.text = "НАЧАТЬ ВОЛНУ"
 	build_button.text = "ПОСТРОИТЬ · 50"
 	speed_button.text = "СКОРОСТЬ ×1"
+	city_map_button.disabled = false
+	desert_map_button.disabled = false
+	city_map_button.button_pressed = map_index == 0
+	desert_map_button.button_pressed = map_index == 1
 	_apply_difficulty(difficulty_index, false)
 	_set_status("База перезапущена. Сложность сохранена. Можно начинать снова.")
 	_update_unit_panel()
@@ -629,23 +717,26 @@ func _set_status(message: String) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color(0.025, 0.04, 0.105))
+	if map_index == 0:
+		draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color(0.025, 0.04, 0.105))
+		for x in range(0, 961, 48):
+			draw_line(Vector2(x, 105), Vector2(x, 620), Color(0.12, 0.22, 0.34, 0.28), 1.0)
+		for y in range(110, 621, 48):
+			draw_line(Vector2(0, y), Vector2(950, y), Color(0.12, 0.22, 0.34, 0.28), 1.0)
+		for i in range(28):
+			var star_x := float((i * 137 + 51) % 940)
+			var star_y := float(112 + ((i * 83 + 17) % 500))
+			draw_rect(Rect2(Vector2(star_x, star_y), Vector2(3, 3)), Color(0.40, 0.69, 0.88, 0.42))
+		_draw_city_details()
+	else:
+		_draw_desert_details()
 
-	for x in range(0, 961, 48):
-		draw_line(Vector2(x, 105), Vector2(x, 620), Color(0.12, 0.22, 0.34, 0.28), 1.0)
-	for y in range(110, 621, 48):
-		draw_line(Vector2(0, y), Vector2(950, y), Color(0.12, 0.22, 0.34, 0.28), 1.0)
-
-	for i in range(28):
-		var star_x := float((i * 137 + 51) % 940)
-		var star_y := float(112 + ((i * 83 + 17) % 500))
-		draw_rect(Rect2(Vector2(star_x, star_y), Vector2(3, 3)), Color(0.40, 0.69, 0.88, 0.42))
-
-	_draw_city_details()
-
-	draw_polyline(path_points, Color(0.025, 0.045, 0.075), 104.0, true)
-	draw_polyline(path_points, Color(0.19, 0.27, 0.40), 88.0, true)
-	draw_polyline(path_points, Color(0.42, 0.54, 0.68), 4.0, true)
+	var road_shadow := Color(0.12, 0.10, 0.12) if map_index == 0 else Color(0.35, 0.24, 0.18)
+	var road_fill := Color(0.19, 0.27, 0.40) if map_index == 0 else Color(0.43, 0.34, 0.31)
+	var road_line := Color(0.42, 0.54, 0.68) if map_index == 0 else Color(0.86, 0.72, 0.53)
+	draw_polyline(path_points, road_shadow, 108.0, true)
+	draw_polyline(path_points, road_fill, 88.0, true)
+	draw_polyline(path_points, road_line, 4.0, true)
 
 	for point_index in range(path_points.size() - 1):
 		var midpoint: Vector2 = (path_points[point_index] + path_points[point_index + 1]) * 0.5
@@ -672,6 +763,66 @@ func _draw() -> void:
 		var mouse_position := get_global_mouse_position()
 		draw_circle(mouse_position, 24.0, Color(0.36, 0.85, 1.0, 0.16))
 		draw_arc(mouse_position, 25.0, 0.0, TAU, 32, Color(0.48, 0.9, 1.0, 0.9), 2.0)
+
+
+func _draw_desert_details() -> void:
+	draw_rect(Rect2(Vector2.ZERO, WORLD_SIZE), Color(0.69, 0.45, 0.27))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, 115), Vector2(185, 100), Vector2(330, 142), Vector2(505, 92),
+		Vector2(700, 130), Vector2(920, 100), Vector2(960, 220), Vector2(0, 240)
+	]), Color(0.82, 0.58, 0.35))
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(0, 565), Vector2(170, 530), Vector2(330, 590), Vector2(515, 548),
+		Vector2(720, 585), Vector2(960, 535), Vector2(960, 720), Vector2(0, 720)
+	]), Color(0.78, 0.51, 0.30))
+
+	for i in range(18):
+		var x := float((i * 173 + 37) % 940)
+		var y := float(115 + ((i * 97 + 61) % 490))
+		var ripple := float(18 + (i % 4) * 7)
+		draw_line(Vector2(x, y), Vector2(x + ripple, y - 4), Color(0.94, 0.72, 0.48, 0.34), 2.0)
+		draw_line(Vector2(x + 7, y + 6), Vector2(x + ripple + 8, y + 2), Color(0.43, 0.29, 0.20, 0.24), 1.0)
+
+	for i in range(14):
+		var rock_x := float((i * 211 + 79) % 920)
+		var rock_y := float(125 + ((i * 131 + 23) % 485))
+		var rock_w := float(18 + (i % 3) * 9)
+		var rock_h := float(11 + (i % 4) * 5)
+		var rock_points := PackedVector2Array([
+			Vector2(rock_x - rock_w, rock_y + rock_h * 0.4),
+			Vector2(rock_x - rock_w * 0.4, rock_y - rock_h),
+			Vector2(rock_x + rock_w * 0.5, rock_y - rock_h * 0.8),
+			Vector2(rock_x + rock_w, rock_y + rock_h * 0.5)
+		])
+		draw_colored_polygon(rock_points, Color(0.48, 0.30, 0.22))
+		draw_polyline(PackedVector2Array([
+			rock_points[0], rock_points[1], rock_points[2], rock_points[3]
+		]), Color(0.94, 0.65, 0.41, 0.75), 2.0, true)
+
+	_draw_cactus(Vector2(80, 260))
+	_draw_cactus(Vector2(405, 145))
+	_draw_cactus(Vector2(800, 570))
+	_draw_cactus(Vector2(885, 190))
+	_draw_desert_outpost(Vector2(690, 118))
+	_draw_desert_outpost(Vector2(80, 575))
+
+
+func _draw_cactus(position: Vector2) -> void:
+	draw_rect(Rect2(position + Vector2(-5, -31), Vector2(10, 45)), Color(0.13, 0.35, 0.23))
+	draw_rect(Rect2(position + Vector2(-13, -17), Vector2(8, 21)), Color(0.17, 0.43, 0.27))
+	draw_rect(Rect2(position + Vector2(-19, -20), Vector2(8, 8)), Color(0.17, 0.43, 0.27))
+	draw_rect(Rect2(position + Vector2(5, -9), Vector2(8, 18)), Color(0.17, 0.43, 0.27))
+	draw_rect(Rect2(position + Vector2(9, -15), Vector2(8, 8)), Color(0.17, 0.43, 0.27))
+	draw_line(position + Vector2(-1, -28), position + Vector2(-1, 8), Color(0.56, 0.72, 0.39), 2.0)
+	draw_line(position + Vector2(7, -5), position + Vector2(7, 5), Color(0.56, 0.72, 0.39), 2.0)
+
+
+func _draw_desert_outpost(position: Vector2) -> void:
+	draw_rect(Rect2(position + Vector2(-24, -18), Vector2(50, 38)), Color(0.35, 0.25, 0.22))
+	draw_rect(Rect2(position + Vector2(-28, -24), Vector2(58, 10)), Color(0.64, 0.42, 0.29))
+	draw_rect(Rect2(position + Vector2(-15, -7), Vector2(15, 20)), Color(0.10, 0.25, 0.36))
+	draw_rect(Rect2(position + Vector2(9, -5), Vector2(10, 8)), Color(0.30, 0.75, 0.89))
+	draw_rect(Rect2(position + Vector2(-24, 15), Vector2(50, 5)), Color(0.22, 0.15, 0.14))
 
 
 func _draw_city_details() -> void:
@@ -707,12 +858,9 @@ func _draw_tower(tower: Dictionary, tower_index: int) -> void:
 		draw_arc(position, 36.0, 0.0, TAU, 40, Color(0.70, 0.95, 1.0, 0.95), 2.5)
 
 	if tower_texture != null:
-		draw_texture_rect(tower_texture, Rect2(position + Vector2(-43, -87 + bob), Vector2(86, 86)), false)
+		draw_texture_rect(tower_texture, Rect2(position + Vector2(-49, -126 + bob), Vector2(98, 126)), false)
 	else:
-		draw_circle(position + Vector2(0, -20 + bob), 23.0, Color(0.20, 0.78, 0.91))
-
-	var barrel_end := position + Vector2(cos(float(tower["angle"])), sin(float(tower["angle"]))) * 30.0
-	draw_line(position + Vector2(0, -45 + bob), barrel_end + Vector2(0, -27 + bob), Color(0.29, 0.86, 1.0, 0.75), 3.0)
+		draw_circle(position + Vector2(0, -55 + bob), 23.0, Color(0.20, 0.78, 0.91))
 
 
 func _draw_enemy(enemy: Dictionary) -> void:
@@ -720,20 +868,20 @@ func _draw_enemy(enemy: Dictionary) -> void:
 	var bob := sin(animation_time * 5.2 + float(enemy["id"])) * 2.2
 	var is_selected := int(enemy["id"]) == selected_enemy_id
 
-	draw_ellipse(position + Vector2(0, 8), Vector2(25, 8), Color(0.01, 0.02, 0.05, 0.48))
+	draw_ellipse(position + Vector2(0, 5), Vector2(25, 7), Color(0.01, 0.02, 0.05, 0.48))
 
 	if is_selected:
-		draw_arc(position, 39.0, 0.0, TAU, 40, Color(1.0, 0.35, 0.57, 0.95), 2.5)
+		draw_arc(position, 48.0, 0.0, TAU, 40, Color(1.0, 0.35, 0.57, 0.95), 2.5)
 
 	if enemy_texture != null:
-		draw_texture_rect(enemy_texture, Rect2(position + Vector2(-36, -79 + bob), Vector2(72, 72)), false)
+		draw_texture_rect(enemy_texture, Rect2(position + Vector2(-46, -118 + bob), Vector2(92, 118)), false)
 	else:
-		draw_circle(position + Vector2(0, -30 + bob), 24.0, Color(0.88, 0.95, 1.0))
+		draw_circle(position + Vector2(0, -55 + bob), 24.0, Color(0.88, 0.95, 1.0))
 
 	var hp_ratio := clampf(float(enemy["hp"]) / float(enemy["max_hp"]), 0.0, 1.0)
-	draw_rect(Rect2(position + Vector2(-21, -87 + bob), Vector2(42, 6)), Color(0.08, 0.10, 0.16))
-	draw_rect(Rect2(position + Vector2(-21, -87 + bob), Vector2(42.0 * hp_ratio, 6)), Color(0.26, 0.92, 0.64))
-	draw_rect(Rect2(position + Vector2(-21, -87 + bob), Vector2(42, 6)), Color(0.70, 0.84, 0.95, 0.8), false, 1.0)
+	draw_rect(Rect2(position + Vector2(-24, -125 + bob), Vector2(48, 6)), Color(0.08, 0.10, 0.16))
+	draw_rect(Rect2(position + Vector2(-24, -125 + bob), Vector2(48.0 * hp_ratio, 6)), Color(0.26, 0.92, 0.64))
+	draw_rect(Rect2(position + Vector2(-24, -125 + bob), Vector2(48, 6)), Color(0.70, 0.84, 0.95, 0.8), false, 1.0)
 
 
 func draw_ellipse(center: Vector2, radii: Vector2, fill: Color) -> void:
