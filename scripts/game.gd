@@ -895,6 +895,7 @@ func _update_enemies(step: float) -> void:
 				wave_active = false
 				wave_button.disabled = true
 				wave_button.text = "ПОРАЖЕНИЕ"
+				_play_sfx("base_alert")
 				_set_status("Ядро базы потеряно. Перезапусти матч и измени состав отряда.")
 		else:
 			enemies[i] = enemy
@@ -1056,6 +1057,8 @@ func _update_projectiles(step: float) -> void:
 func _finish_wave() -> void:
 	wave_active = false
 	wave_complete = true
+	_set_music_for_map()
+	_play_sfx("wave_clear")
 	var bonus := 60+wave_number*20
 	var perfect_bonus := 50 if lives == lives_at_wave_start else 0
 	gold += bonus+perfect_bonus
