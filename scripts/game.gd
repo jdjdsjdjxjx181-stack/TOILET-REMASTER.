@@ -521,7 +521,6 @@ func _on_map_pressed(index: int) -> void:
 	map_index = clampi(index,0,2)
 	path_points = routes[map_index]
 	_reset_match(false)
-	_set_music_for_map()
 	_set_status("Карта «%s» выбрана. Размести отряд." % MAP_NAMES[map_index])
 	queue_redraw()
 
@@ -817,7 +816,6 @@ func _update_enemies(step: float) -> void:
 				wave_active = false
 				wave_button.disabled = true
 				wave_button.text = "ПОРАЖЕНИЕ"
-				_play_sfx("base_alert")
 				_set_status("Ядро базы потеряно. Перезапусти матч и измени состав отряда.")
 		else:
 			enemies[i] = enemy
